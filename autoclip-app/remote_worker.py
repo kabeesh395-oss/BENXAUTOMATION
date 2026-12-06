@@ -59,15 +59,22 @@ def main() -> int:
     parser.add_argument("--language", default="")
     parser.add_argument("--model", default="small")
     parser.add_argument("--count", type=int, default=5)
+    parser.add_argument(
+        "--publish-public",
+        action="store_true",
+        help="Explicitly publish generated clips publicly. Without this flag, clips are only generated.",
+    )
     args = parser.parse_args()
 
     count = max(1, min(args.count, 5))
-    _write_secret("YOUTUBE_CLIENT_SECRETS_JSON", ROOT / "client_secrets.json")
-    _write_secret("YOUTUBE_TOKEN_JSON", DATA / "youtube_token.json")
-
-    status = youtube_status()
-    if not status.get("connected"):
-        raise RuntimeError(f"YouTube OAuth is not usable on the runner: {status.get('message')}")
+    if args.publish_public:
+        _write_secret("YOUTUBE_CLIENT_SECRETS_JSON", ROOT / "client_secrets.json")
+        _write_secret("YOUTUBE_TOKEN_JSON", DATA / "youtube_token.json")
+        status = youtube_status()
+        if not status.get("connected"):
+            raise RuntimeError(
+                f"YouTube OAuth is not usable on the runner: {status.get('message')}"
+            )
 
     job_dir = OUTPUTS / os.getenv("GITHUB_RUN_ID", "manual")
     source = download_source(args.url, DATA / "remote_source")
@@ -76,25 +83,32 @@ def main() -> int:
         raise RuntimeError("AutoClip did not produce any valid clips.")
 
     uploaded = []
-    for clip in clips:
-        video_path = job_dir / Path(clip["video_url"]).name
-        result = upload_public_video(
-            video_path,
-            clip.get("youtube_title", clip["title"]),
-            clip.get("youtube_description", clip["reason"]),
-            clip.get("youtube_tags", []),
-        )
-        uploaded.append({
-            "title": clip.get("youtube_title", clip["title"]),
-            "url": result["url"],
-            "privacy_status": result["privacy_status"],
-        })
+    if args.publish_public:
+        for clip in clips:
+            video_path = job_dir / Path(clip["video_url"]).name
+            result = upload_public_video(
+                video_path,
+                clip.get("youtube_title", clip["title"]),
+                clip.get("youtube_description", clip["reason"]),
+                clip.get("youtube_tags", []),
+            )
+            uploaded.append({
+                "title": clip.get("youtube_title", clip["title"]),
+                "url": result["url"],
+                "privacy_status": result["privacy_status"],
+            })
 
     summary = {
         "source_url": args.url,
+        "clips_generated": len(clips),
         "uploaded_count": len(uploaded),
         "uploads": uploaded,
-        "note": "Uploads are public. Only process content you own or are licensed to repurpose.",
+        "publishing": "public" if args.publish_public else "disabled",
+        "note": (
+            "Public uploads were explicitly requested. Only process content you own or are licensed to repurpose."
+            if args.publish_public
+            else "No uploads were made. Review generated clips, then rerun with --publish-public to publish."
+        ),
     }
     summary_path = job_dir / "upload-summary.json"
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")

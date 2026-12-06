@@ -9,7 +9,7 @@ This workflow runs AutoClip on a GitHub-hosted Ubuntu runner. Your Windows PC do
 - For the daily schedule, set the repository variable `AUTOCLIP_DAILY_VIDEO_URL` to the one source URL you want processed that day. Update this variable each day; otherwise the same URL will be processed again.
 - Scheduled GitHub Actions runs can be delayed or skipped during high load. This is not a guaranteed exact-time scheduler.
 - GitHub-hosted runners have execution/time/resource limits. Long or high-resolution sources may fail or time out. The workflow uses CPU Whisper inference and downloads the Ollama model on each fresh runner.
-- The workflow publishes generated Shorts as **PUBLIC** immediately. Only use videos you own or are licensed to repurpose. Review the source URL carefully before starting a run.
+- By default, the workflow only generates clips and uploads no videos. Public publishing is a separate, explicit `publish_public` checkbox in manual runs and is off by default. Enable it only after reviewing the source and confirming you own or are licensed to repurpose it. Scheduled runs never enable this checkbox, so they generate clips only.
 
 ## One-time setup
 
@@ -53,9 +53,10 @@ After the workflow has been merged into a branch where Actions can run:
 3. Click **Run workflow**.
 4. Enter a source URL you own or are licensed to repurpose.
 5. Choose language, Whisper model and clip count (maximum five).
-6. Start the run and inspect its logs and the `autoclip-run-...` artifact.
+6. Leave **Publish generated Shorts publicly** off to generate clips without publishing. Enable it only when you explicitly want public uploads and have verified the rights to the source.
+7. Start the run and inspect its logs and the `autoclip-run-...` artifact.
 
-A successful workflow run means the generated clips were accepted by the YouTube API as public uploads. Check the artifact and YouTube channel after the run.
+A successful run with publishing disabled means clips were generated but not uploaded. A successful run with the explicit public-publishing option enabled means uploads were accepted by the YouTube API. Check the artifact and YouTube channel after the run.
 
 ## Privacy and credential handling
 

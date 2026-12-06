@@ -25,7 +25,7 @@ on:
           - small
           - medium
       clip_count:
-        description: Maximum number of public Shorts
+        description: Maximum number of Shorts to generate
         required: true
         default: "5"
         type: choice
@@ -35,6 +35,11 @@ on:
           - "3"
           - "4"
           - "5"
+      publish_public:
+        description: Publish generated Shorts publicly (requires explicit approval)
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -95,12 +100,13 @@ jobs:
           VIDEO_LANGUAGE: ${{ inputs.language || '' }}
           WHISPER_MODEL: ${{ inputs.whisper_model || 'small' }}
           CLIP_COUNT: ${{ inputs.clip_count || '5' }}
+          PUBLISH_PUBLIC: ${{ inputs.publish_public || false }}
         run: |
-          python remote_worker.py \
-            --url "$VIDEO_URL" \
-            --language "$VIDEO_LANGUAGE" \
-            --model "$WHISPER_MODEL" \
-            --count "$CLIP_COUNT"
+          args=(--url "$VIDEO_URL" --language "$VIDEO_LANGUAGE" --model "$WHISPER_MODEL" --count "$CLIP_COUNT")
+          if [ "$PUBLISH_PUBLIC" = "true" ]; then
+            args+=(--publish-public)
+          fi
+          python remote_worker.py "${args[@]}"
 
       - name: Upload run summary artifact
         if: always()
