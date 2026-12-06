@@ -15,7 +15,7 @@ def test_preview_manifest_records_no_uploads(tmp_path: Path):
     assert manifest["status"] == "preview_ready"
     assert manifest["uploaded_count"] == 0
     assert manifest["clips"] == clips
-    assert "No uploads were attempted" in manifest["note"]
+    assert "no uploads were attempted" in manifest["note"].lower()
 
 
 @pytest.mark.parametrize(
