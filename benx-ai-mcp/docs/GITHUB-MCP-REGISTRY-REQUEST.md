@@ -15,7 +15,7 @@ Please consider onboarding BENX AI to the GitHub MCP Registry.
 | Field | Value |
 |---|---|
 | Official MCP Registry name | `io.github.kabeesh395-oss/benx-ai` |
-| Published version | `1.0.0` |
+| Published version | `1.0.1` |
 | Transport | Streamable HTTP |
 | Authentication | None |
 | MCP endpoint | https://benx-ai-kabeesh395-7768.vercel.app/api/mcp |
