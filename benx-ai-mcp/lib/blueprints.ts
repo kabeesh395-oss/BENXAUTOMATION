@@ -13,7 +13,7 @@ export function buildShortsTimeline(durationSeconds: number, beats: Beat[]) {
 }
 
 export function estimateRuntime(script: string, paceWpm = 145) {
-  const words = script.trim().split(/\\s+/).filter(Boolean).length;
+  const words = script.trim().split(/\s+/).filter(Boolean).length;
   const seconds = Math.round((words / paceWpm) * 60);
   return { words, paceWpm, seconds, minutes: Math.floor(seconds / 60), remainingSeconds: seconds % 60 };
 }
