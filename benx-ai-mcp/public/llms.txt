@@ -12,7 +12,7 @@
 
 ## MCP endpoint
 
-After deployment, the Streamable HTTP endpoint is available at the production origin plus `/api/mcp`.
+Production MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp. The latest source changes require a new deployment before this endpoint reflects the current release.
 
 ## Limitations
 
