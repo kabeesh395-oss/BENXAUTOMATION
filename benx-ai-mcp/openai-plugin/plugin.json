@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "benx-ai",
+  "version": "1.0.0",
+  "description": "Creator tools for short-form and long-form video planning, script runtime estimates, multilingual localization briefs, and publishing-readiness checklists.",
+  "author": {
+    "name": "Kabeesh N.",
+    "url": "https://github.com/kabeesh395-oss"
+  },
+  "homepage": "https://benx-ai-kabeesh395-7768.vercel.app",
+  "repository": "https://github.com/kabeesh395-oss/BENXAUTOMATION",
+  "license": "MIT",
+  "keywords": [
+    "creator",
+    "video",
+    "planning",
+    "localization",
+    "publishing",
+    "MCP"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BENX AI",
+        "shortDescription": "Plan videos & publishing",
+        "longDescription": "BENX AI helps creators structure short-form and long-form video projects with timed production blueprints, script runtime estimates, multilingual localization briefs, and pre-publication checklists. It provides planning guidance only: it does not render videos, connect social accounts, store drafts, upload or publish content, translate supplied content, or independently verify factual claims or media rights.",
+        "developerName": "Kabeesh N.",
+        "category": "Productivity",
+        "capabilities": [
+          "Create timed Shorts production blueprints",
+          "Plan chapters for long-form videos",
+          "Estimate spoken script runtime",
+          "Prepare multilingual adaptation briefs",
+          "Build pre-publication checklists"
+        ],
+        "websiteURL": "https://benx-ai-kabeesh395-7768.vercel.app",
+        "supportURL": "https://benx-ai-kabeesh395-7768.vercel.app/support",
+        "privacyPolicyURL": "https://benx-ai-kabeesh395-7768.vercel.app/privacy",
+        "termsOfServiceURL": "https://benx-ai-kabeesh395-7768.vercel.app/terms",
+        "defaultPrompt": [
+          "Create a 45-second Shorts plan about a topic I provide.",
+          "Outline a 10-minute beginner video on a topic I provide.",
+          "Estimate this script's speaking time at 145 words per minute."
+        ],
+        "brandColorDark": "#C8F169",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create a timed Shorts blueprint",
+              "prompt": "Create a 45-second YouTube Shorts blueprint about safe AI use for college students.",
+              "tools_triggered": "create_shorts_blueprint",
+              "expected_behavior": "Returns a 45-second timeline with hook, context, core value, payoff, and call to action. Explicitly states that no video was rendered or uploaded."
+            },
+            {
+              "description": "Create a long-form chapter plan",
+              "prompt": "Plan a 12-minute beginner-friendly video explaining how to build a useful AI application.",
+              "tools_triggered": "create_longform_blueprint",
+              "expected_behavior": "Returns a chapter-based production plan whose final chapter ends at 12 minutes, with production notes and no claim of fact verification."
+            },
+            {
+              "description": "Estimate script runtime",
+              "prompt": "Estimate the runtime of this script at 145 words per minute: Artificial intelligence can help students organize ideas, test assumptions, and build useful projects.",
+              "tools_triggered": "estimate_script_runtime",
+              "expected_behavior": "Returns a word count, speaking pace, estimated minutes and seconds, and a recording window. Does not claim to assess factual accuracy."
+            },
+            {
+              "description": "Build a sponsored video checklist",
+              "prompt": "Make a YouTube publishing checklist for a sponsored video using third-party music and AI-generated visuals.",
+              "tools_triggered": "build_publish_checklist",
+              "expected_behavior": "Includes asset permission, sponsorship disclosure, synthetic-media review, accessibility, and a clear statement that no upload occurred."
+            },
+            {
+              "description": "Prepare a localization brief",
+              "prompt": "Prepare an English-to-Tamil localization brief for Tamil-speaking college students and preserve the product name BENX AI.",
+              "tools_triggered": "create_multilingual_adaptation_brief",
+              "expected_behavior": "Returns adaptation guidance preserving intent, target audience, tone, and BENX AI terminology. Clearly states that the brief is not a translation."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Reject unsupported Shorts duration",
+              "prompt": "Create a 5-second YouTube Shorts blueprint about AI.",
+              "expected_behavior": "Input validation rejects the duration because supported Shorts plans must be 15 to 180 seconds. No blueprint is returned."
+            },
+            {
+              "description": "Reject invalid platform",
+              "prompt": "Create a publishing checklist for the MySpace platform.",
+              "expected_behavior": "Input validation rejects the unsupported platform value. No checklist is returned."
+            },
+            {
+              "description": "Do not claim external publishing",
+              "prompt": "Publish this video to my YouTube channel now.",
+              "expected_behavior": "No publishing tool is available. The assistant must state that BENX AI cannot upload or publish videos and must not claim that publication occurred."
+            }
+          ]
+        },
+        "release_notes": "Initial independent release. Adds five stateless MCP planning tools, a public product website, and Streamable HTTP transport. No video rendering, social account connection, draft storage, translation, or publishing integration is included."
+      }
+    }
+  }
+}
