@@ -18,7 +18,7 @@ jobs:
       - name: Create portable plugin ZIP
         run: |
           cd benx-ai-mcp/openai-plugin
-          zip -r ../../BENX-AI-OpenAI-Plugin.zip plugin.json mcp.json assets SUBMISSION.md
+          zip -r ../../BENX-AI-OpenAI-Plugin.zip plugin.json mcp.json assets
       - uses: actions/upload-artifact@v4
         with:
           name: BENX-AI-OpenAI-Plugin
