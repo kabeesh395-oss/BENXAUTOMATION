@@ -1,0 +1,29 @@
+name: BENX AI MCP CI
+
+on:
+  push:
+    paths:
+      - "benx-ai-mcp/**"
+      - ".github/workflows/benx-ai-mcp.yml"
+  pull_request:
+    paths:
+      - "benx-ai-mcp/**"
+      - ".github/workflows/benx-ai-mcp.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: benx-ai-mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: benx-ai-mcp/package-lock.json
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
