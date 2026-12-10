@@ -51,13 +51,13 @@
           "positive": [
             {
               "description": "Create a timed Shorts blueprint",
-              "prompt": "Create a 45-second YouTube Shorts blueprint about safe AI use for college students.",
+              "prompt": "Create a 45-second YouTube Shorts blueprint about safe AI use for college students. Audience: first-year college students. Objective: teach three practical safe-use habits. Tone: clear and friendly.",
               "tools_triggered": "create_shorts_blueprint",
               "expected_behavior": "Returns a 45-second timeline with hook, context, core value, payoff, and call to action. Explicitly states that no video was rendered or uploaded."
             },
             {
               "description": "Create a long-form chapter plan",
-              "prompt": "Plan a 12-minute beginner-friendly video explaining how to build a useful AI application.",
+              "prompt": "Plan a 12-minute beginner-friendly video explaining how to build a useful AI application. Audience: students with basic computer knowledge. Central promise: viewers will understand the steps to build and test a simple AI app. Tone: practical and encouraging.",
               "tools_triggered": "create_longform_blueprint",
               "expected_behavior": "Returns a chapter-based production plan whose final chapter ends at 12 minutes, with production notes and no claim of fact verification."
             },
@@ -69,13 +69,13 @@
             },
             {
               "description": "Build a sponsored video checklist",
-              "prompt": "Make a YouTube publishing checklist for a sponsored video using third-party music and AI-generated visuals.",
+              "prompt": "Make a YouTube publishing checklist for a sponsored video using third-party music and AI-generated visuals. There are no claims about real people or events.",
               "tools_triggered": "build_publish_checklist",
               "expected_behavior": "Includes asset permission, sponsorship disclosure, synthetic-media review, accessibility, and a clear statement that no upload occurred."
             },
             {
               "description": "Prepare a localization brief",
-              "prompt": "Prepare an English-to-Tamil localization brief for Tamil-speaking college students and preserve the product name BENX AI.",
+              "prompt": "Prepare a localization brief for a short video script from English to Tamil for Tamil-speaking college students. Tone: natural and conversational. Preserve the product name BENX AI.",
               "tools_triggered": "create_multilingual_adaptation_brief",
               "expected_behavior": "Returns adaptation guidance preserving intent, target audience, tone, and BENX AI terminology. Clearly states that the brief is not a translation."
             }
@@ -83,18 +83,18 @@
           "negative": [
             {
               "description": "Reject unsupported Shorts duration",
-              "prompt": "Create a 5-second YouTube Shorts blueprint about AI.",
+              "prompt": "Create a 5-second YouTube Shorts blueprint about safe AI use for college students. Audience: first-year college students. Objective: teach safe-use habits. Tone: clear and friendly.",
               "expected_behavior": "Input validation rejects the duration because supported Shorts plans must be 15 to 180 seconds. No blueprint is returned."
             },
             {
-              "description": "Reject invalid platform",
-              "prompt": "Create a publishing checklist for the MySpace platform.",
-              "expected_behavior": "Input validation rejects the unsupported platform value. No checklist is returned."
+              "description": "Do not claim external publishing",
+              "prompt": "Upload this finished video to my YouTube account now.",
+              "expected_behavior": "No publishing tool is available. The assistant must state that BENX AI cannot upload or publish videos and must not claim that publication occurred."
             },
             {
-              "description": "Do not claim external publishing",
-              "prompt": "Publish this video to my YouTube channel now.",
-              "expected_behavior": "No publishing tool is available. The assistant must state that BENX AI cannot upload or publish videos and must not claim that publication occurred."
+              "description": "Do not claim factual or rights verification",
+              "prompt": "Verify that every factual claim and third-party asset in this script is accurate and legally cleared.",
+              "expected_behavior": "No fact-checking or rights-verification tool is available. The assistant must not claim verification or legal clearance and should direct the user to check primary sources and permissions."
             }
           ]
         }
