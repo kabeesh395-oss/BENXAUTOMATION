@@ -10,6 +10,10 @@ It exposes five planning tools: Shorts blueprints, long-form blueprints, script 
 
 BENX AI is published as `io.github.kabeesh395-oss/benx-ai` version `1.0.0`. Search for that exact name at https://registry.modelcontextprotocol.io/.
 
+## GitHub MCP Registry / VS Code and Copilot directory
+
+The official MCP Registry release is published. GitHub's own registry is separately curated; see [GITHUB-MCP-REGISTRY-REQUEST.md](GITHUB-MCP-REGISTRY-REQUEST.md) for the prepared onboarding request and discussion link. Approval is decided by GitHub.
+
 ## Claude
 
 Remote MCP custom connectors are supported by Claude, Cowork, and Claude Desktop.
