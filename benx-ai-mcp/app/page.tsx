@@ -22,7 +22,7 @@ export default function Home() {
         <div className="tool-grid">{tools.map(([name, description], i) => <article className="tool" key={name}><span className="tool-num">0{i + 1}</span><h3>{name}</h3><p>{description}</p><span className="tag">READ-ONLY · STATELESS</span></article>)}</div>
       </section>
       <section className="honesty"><p className="eyebrow">CLEAR BY DESIGN</p><h2>Planning, not pretend automation.</h2><p>This release does not render videos, connect social accounts, upload or publish content, save drafts, translate content itself, or independently verify factual claims and media rights. Outputs are planning aids; review them before use.</p></section>
-      <footer><a className="brand" href="/">BENX<span>AI</span></a><p>Built for creators. Available to AI agents.</p><div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="/llms.txt">llms.txt</a></div></footer>
+      <footer><a className="brand" href="/">BENX<span>AI</span></a><p>Built for creators. Available to AI agents.</p><div><a href="/connect">Connect</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="/llms.txt">llms.txt</a></div></footer>
     </main>
   );
 }
