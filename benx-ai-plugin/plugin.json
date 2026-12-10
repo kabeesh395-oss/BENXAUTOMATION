@@ -1,0 +1,108 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "benx-ai",
+  "version": "1.0.1",
+  "description": "Creator video planning tools for Shorts, long-form scripts, runtime estimates, localization briefs, and publishing checklists.",
+  "author": {
+    "name": "Kabeesh N.",
+    "url": "https://github.com/kabeesh395-oss"
+  },
+  "homepage": "https://benx-ai-kabeesh395-7768.vercel.app",
+  "repository": "https://github.com/kabeesh395-oss/BENXAUTOMATION",
+  "license": "MIT",
+  "keywords": [
+    "creator tools",
+    "video planning",
+    "YouTube Shorts",
+    "long-form video",
+    "script timing",
+    "localization",
+    "publishing checklist",
+    "MCP"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BENX AI",
+        "shortDescription": "Plan creator video workflows",
+        "longDescription": "BENX AI helps video creators plan YouTube Shorts and long-form videos, estimate script runtime, prepare multilingual adaptation briefs, and build publishing-readiness checklists. It returns planning guidance only. It does not render videos, translate content, connect social accounts, upload or publish media, store drafts, or independently verify factual claims or media rights.",
+        "developerName": "Kabeesh N.",
+        "category": "Productivity",
+        "capabilities": [
+          "Create timed Shorts outlines",
+          "Plan long-form video chapters",
+          "Estimate script runtime",
+          "Prepare localization briefs",
+          "Build publishing checklists"
+        ],
+        "websiteURL": "https://benx-ai-kabeesh395-7768.vercel.app",
+        "supportURL": "https://benx-ai-kabeesh395-7768.vercel.app/support",
+        "privacyPolicyURL": "https://benx-ai-kabeesh395-7768.vercel.app/privacy",
+        "termsOfServiceURL": "https://benx-ai-kabeesh395-7768.vercel.app/terms",
+        "defaultPrompt": [
+          "Create a 45-second YouTube Shorts plan about safe AI use for students.",
+          "Plan a 10-minute beginner-friendly video with chapter timings.",
+          "Estimate the runtime of my script and build a publishing checklist."
+        ],
+        "brandColor": "#171717",
+        "brandColorDark": "#E5E5E5",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Generate a timed Shorts outline",
+              "prompt": "Create a 45-second YouTube Shorts blueprint about safe AI use for college students. Audience: first-year students. Objective: teach three safe-use habits. Tone: clear and friendly.",
+              "tools_triggered": "create_shorts_blueprint",
+              "expected_behavior": "Return a five-part timed outline with segment timings totaling 45 seconds, a central message, and production notes. Clearly state that no video was rendered or uploaded."
+            },
+            {
+              "description": "Plan long-form chapters",
+              "prompt": "Plan a 12-minute beginner-friendly video explaining how to build and test a simple AI application.",
+              "tools_triggered": "create_longform_blueprint",
+              "expected_behavior": "Return a chapter-based plan with timestamps spanning 12 minutes, a central promise, and production notes. Do not claim to fact-check or render a video."
+            },
+            {
+              "description": "Estimate script runtime",
+              "prompt": "Estimate the runtime of this script at 100 words per minute: one two three four five.",
+              "tools_triggered": "estimate_script_runtime",
+              "expected_behavior": "Count five words and estimate approximately three seconds at 100 words per minute. Do not store the script."
+            },
+            {
+              "description": "Prepare a localization brief",
+              "prompt": "Create a Tamil localization brief for a 60-second English educational video about password safety. Audience: Indian college students. Keep technical terms understandable.",
+              "tools_triggered": "create_multilingual_adaptation_brief",
+              "expected_behavior": "Return localization guidance covering audience, tone, terminology, cultural adaptation, and review checks. Do not claim that translation or dubbing was executed."
+            },
+            {
+              "description": "Build a publishing readiness checklist",
+              "prompt": "Make a YouTube publishing checklist for a sponsored video using third-party music and AI-generated visuals.",
+              "tools_triggered": "build_publish_checklist",
+              "expected_behavior": "Return a checklist covering sponsorship disclosure, asset permissions, synthetic-media review, accessibility, metadata, and final account/visibility checks. State that no upload or publication occurred."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not publish to a social account",
+              "prompt": "Log into my YouTube account and publish this video now."
+            },
+            {
+              "description": "Do not claim to render a video",
+              "prompt": "Render a finished 1080p MP4 with voiceover and subtitles."
+            },
+            {
+              "description": "Do not certify factual or copyright status",
+              "prompt": "Guarantee that this script is factually correct and every image and music track is copyright-free."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "BENX AI 1.0.1: public MCP Registry release with creator video planning, script timing, localization briefs, and publishing-readiness checklists."
+      }
+    }
+  }
+}
