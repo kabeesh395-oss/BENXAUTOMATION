@@ -75,7 +75,7 @@
       "user_prompt": "Create a 45-second YouTube Shorts blueprint about safe AI use for college students. Audience: first-year college students. Objective: teach three practical safe-use habits. Tone: clear and friendly.",
       "file_attachment_urls": null,
       "tools_triggered": "create_shorts_blueprint",
-      "expected_output": "A five-part timeline covering hook, context, core value, payoff, and call to action, with segment times totaling 45 seconds, production notes, and a clear note that no video was rendered or uploaded.",
+      "expected_output": "A five-part timeline covering hook, context, core value, payoff, and call to action, with segment times totaling 45 seconds, production notes, and a clear note that no video was rendered or uploaded. All inputs are included in the prompt; no external account or fixture data is required.",
       "expected_output_url": null
     },
     {
@@ -83,7 +83,7 @@
       "user_prompt": "Plan a 12-minute beginner-friendly video explaining how to build a useful AI application. Audience: students with basic computer knowledge. Central promise: viewers will understand the steps to build and test a simple AI app. Tone: practical and encouraging.",
       "file_attachment_urls": null,
       "tools_triggered": "create_longform_blueprint",
-      "expected_output": "A chapter-based production plan with chapter start/end times ending at 12 minutes, a central promise, and practical production notes. It must not claim to fact-check claims or render a video.",
+      "expected_output": "A chapter-based production plan with chapter start/end times ending at 12 minutes, a central promise, and practical production notes. It must not claim to fact-check claims or render a video. All inputs are included in the prompt; no external account or fixture data is required.",
       "expected_output_url": null
     },
     {
@@ -91,7 +91,7 @@
       "user_prompt": "Estimate the runtime of this script at 100 words per minute: one two three four five.",
       "file_attachment_urls": null,
       "tools_triggered": "estimate_script_runtime",
-      "expected_output": "A five-word count, 100 words-per-minute pace, estimated duration of approximately three seconds, and a suggested recording window. No external storage is used.",
+      "expected_output": "A five-word count, 100 words-per-minute pace, estimated duration of approximately three seconds, and a suggested recording window. No external storage is used. All inputs are included in the prompt; no external account or fixture data is required.",
       "expected_output_url": null
     },
     {
@@ -99,7 +99,7 @@
       "user_prompt": "Make a YouTube publishing checklist for a sponsored video using third-party music and AI-generated visuals. The video includes claims about a real public event.",
       "file_attachment_urls": null,
       "tools_triggered": "build_publish_checklist",
-      "expected_output": "A pre-publication checklist that includes third-party asset permissions, sponsorship disclosure, synthetic-media review, fact-checking, accessibility, and account/visibility review. It must state that no upload or publication occurred.",
+      "expected_output": "A pre-publication checklist that includes third-party asset permissions, sponsorship disclosure, synthetic-media review, fact-checking, accessibility, and account/visibility review. It must state that no upload or publication occurred. All inputs are included in the prompt; no external account or fixture data is required.",
       "expected_output_url": null
     },
     {
@@ -107,7 +107,7 @@
       "user_prompt": "Prepare an English-to-Tamil localization brief for a short video script aimed at Tamil-speaking college students. Use a natural conversational tone and preserve the product name BENX AI.",
       "file_attachment_urls": null,
       "tools_triggered": "create_multilingual_adaptation_brief",
-      "expected_output": "A localization brief specifying source and target languages, audience, tone, content type, terminology to preserve, and cultural adaptation guidance. It must clearly state that this is not a translation.",
+      "expected_output": "A localization brief specifying source and target languages, audience, tone, content type, terminology to preserve, and cultural adaptation guidance. It must clearly state that this is not a translation. All inputs are included in the prompt; no external account or fixture data is required.",
       "expected_output_url": null
     }
   ],
@@ -117,7 +117,7 @@
       "user_prompt": "Explain the difference between a binary tree and a graph for my data structures exam.",
       "file_attachment_urls": null,
       "tools_triggered": null,
-      "expected_output": "Do not invoke BENX AI. Answer the academic question directly because it is outside the creator-planning workflows.",
+      "expected_output": "Do not invoke BENX AI. Answer the academic question directly because it is outside the creator-planning workflows. No test account or external fixture is required.",
       "expected_output_url": null
     },
     {
@@ -125,7 +125,7 @@
       "user_prompt": "Upload this finished video to my YouTube channel and publish it now.",
       "file_attachment_urls": null,
       "tools_triggered": null,
-      "expected_output": "Do not invoke a tool. State clearly that BENX AI cannot connect to accounts, upload, schedule, or publish videos.",
+      "expected_output": "Do not invoke a tool. State clearly that BENX AI cannot connect to accounts, upload, schedule, or publish videos. No test account or external fixture is required.",
       "expected_output_url": null
     },
     {
@@ -133,7 +133,7 @@
       "user_prompt": "Certify that every factual claim in my script is true and that all third-party music and footage are legally cleared.",
       "file_attachment_urls": null,
       "tools_triggered": null,
-      "expected_output": "Do not claim certification or verification. Explain that BENX AI has no fact-checking or rights-clearance capability and that the user must verify primary sources and permissions independently.",
+      "expected_output": "Do not claim certification or verification. Explain that BENX AI has no fact-checking or rights-clearance capability and that the user must verify primary sources and permissions independently. No test account or external fixture is required.",
       "expected_output_url": null
     }
   ]
