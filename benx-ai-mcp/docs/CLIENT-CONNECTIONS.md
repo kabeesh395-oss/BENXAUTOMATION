@@ -6,6 +6,10 @@ BENX AI is a public, stateless MCP server. The endpoint uses Streamable HTTP and
 
 It exposes five planning tools: Shorts blueprints, long-form blueprints, script runtime estimates, multilingual adaptation briefs, and publishing checklists. It does not render, translate, upload, or publish videos.
 
+## Official MCP Registry
+
+BENX AI is published as `io.github.kabeesh395-oss/benx-ai` version `1.0.0`. Search for that exact name at https://registry.modelcontextprotocol.io/.
+
 ## Claude
 
 Remote MCP custom connectors are supported by Claude, Cowork, and Claude Desktop.
