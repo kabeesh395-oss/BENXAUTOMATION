@@ -3,10 +3,8 @@ name: Publish BENX AI to MCP Registry
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - "benx-ai-mcp/server.json"
-      - ".github/workflows/publish-benx-ai-mcp-registry.yml"
+    tags:
+      - "benx-ai-v*"
 
 permissions:
   contents: read
@@ -17,6 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check release tag matches server version
+        if: github.ref_type == 'tag'
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#benx-ai-v}"
+          SERVER_VERSION="$(node -p "require('./benx-ai-mcp/server.json').version")"
+          test "$TAG_VERSION" = "$SERVER_VERSION" || {
+            echo "Tag version $TAG_VERSION does not match server.json version $SERVER_VERSION"
+            exit 1
+          }
       - name: Install MCP Registry publisher
         run: |
           curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
