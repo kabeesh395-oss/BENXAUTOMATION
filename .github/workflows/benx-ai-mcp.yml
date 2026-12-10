@@ -34,3 +34,7 @@ jobs:
           chmod +x /tmp/mcp-publisher
           /tmp/mcp-publisher validate server.json
       - run: npm run build
+      - name: Smoke test public MCP endpoint
+        run: npm run test:remote
+        env:
+          BENX_MCP_URL: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp
