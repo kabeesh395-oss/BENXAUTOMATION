@@ -36,8 +36,8 @@ export function createBenxMcpServer() {
       { name: "Payoff", share: .16, purpose: "Resolve the opening promise with a concrete takeaway." },
       { name: "Call to action", share: .10, purpose: "Offer one relevant next step; avoid engagement bait." },
     ]);
-    const lines = timeline.map((b) => `${b.start}-${b.end}s | ${b.name}: ${b.purpose}`).join("\\n");
-    return result(`SHORT-FORM BLUEPRINT\\nPlatform: ${platform}\\nTopic: ${topic}\\nAudience: ${audience}\\nObjective: ${objective}\\nTone: ${tone}\\nTarget duration: ${duration}s\\n\\nTIMELINE\\n${lines}\\n\\nPRODUCTION NOTES\\n- Write for spoken delivery; keep one idea per sentence.\\n- Use on-screen text for names, numbers, and key phrases.\\n- Plan a meaningful visual change every 2-4 seconds.\\n- Verify factual claims and obtain rights for third-party assets before publishing.`, ["Timing is an editorial estimate.", "BENX AI does not render or upload the video."]);
+    const lines = timeline.map((b) => `${b.start}-${b.end}s | ${b.name}: ${b.purpose}`).join("\n");
+    return result(`SHORT-FORM BLUEPRINT\nPlatform: ${platform}\nTopic: ${topic}\nAudience: ${audience}\nObjective: ${objective}\nTone: ${tone}\nTarget duration: ${duration}s\n\nTIMELINE\n${lines}\n\nPRODUCTION NOTES\n- Write for spoken delivery; keep one idea per sentence.\n- Use on-screen text for names, numbers, and key phrases.\n- Plan a meaningful visual change every 2-4 seconds.\n- Verify factual claims and obtain rights for third-party assets before publishing.`, ["Timing is an editorial estimate.", "BENX AI does not render or upload the video."]);
   });
 
   server.registerTool("create_longform_blueprint", {
@@ -69,8 +69,8 @@ export function createBenxMcpServer() {
       const line = `${cursor.toFixed(1)}-${end.toFixed(1)} min | ${name}: ${purpose}`;
       cursor = end;
       return line;
-    }).join("\\n");
-    return result(`LONG-FORM BLUEPRINT\\nTopic: ${topic}\\nAudience: ${audience}\\nCentral promise: ${central_promise}\\nTone: ${tone}\\nTarget runtime: ${minutes} minutes\\n\\nCHAPTERS\\n${lines}\\n\\nPRODUCTION NOTES\\n- Give each chapter one question it must answer.\\n- Alternate explanation with examples, visuals, or demonstrations.\\n- Fact-check claims and cite primary sources where appropriate.`, ["Chapter timings are planning estimates.", "BENX AI does not record, render, or upload videos."]);
+    }).join("\n");
+    return result(`LONG-FORM BLUEPRINT\nTopic: ${topic}\nAudience: ${audience}\nCentral promise: ${central_promise}\nTone: ${tone}\nTarget runtime: ${minutes} minutes\n\nCHAPTERS\n${lines}\n\nPRODUCTION NOTES\n- Give each chapter one question it must answer.\n- Alternate explanation with examples, visuals, or demonstrations.\n- Fact-check claims and cite primary sources where appropriate.`, ["Chapter timings are planning estimates.", "BENX AI does not record, render, or upload videos."]);
   });
 
   server.registerTool("estimate_script_runtime", {
@@ -81,7 +81,7 @@ export function createBenxMcpServer() {
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
   }, async ({ script, pace_wpm }) => {
     const estimate = estimateRuntime(script, pace_wpm);
-    return result(`SCRIPT RUNTIME ESTIMATE\\nWord count: ${estimate.words}\\nSpeaking pace: ${pace_wpm} words/minute\\nEstimated duration: ${estimate.minutes}m ${estimate.remainingSeconds}s\\nSuggested recording window: ${Math.ceil(estimate.seconds * 1.12)} seconds including pauses.`, ["Actual runtime varies with pauses, delivery, language, and editing."]);
+    return result(`SCRIPT RUNTIME ESTIMATE\nWord count: ${estimate.words}\nSpeaking pace: ${pace_wpm} words/minute\nEstimated duration: ${estimate.minutes}m ${estimate.remainingSeconds}s\nSuggested recording window: ${Math.ceil(estimate.seconds * 1.12)} seconds including pauses.`, ["Actual runtime varies with pauses, delivery, language, and editing."]);
   });
 
   server.registerTool("build_publish_checklist", {
@@ -109,7 +109,7 @@ export function createBenxMcpServer() {
     if (includes_ai_generated_media) items.push("Review current synthetic/altered-media disclosure rules.");
     if (has_claims_about_real_people_or_events) items.push("Verify claims against reliable primary sources; remove unsupported claims.");
     items.push("Preview the scheduled/public version and verify account, visibility, and publication time.");
-    return result(`PRE-PUBLISH CHECKLIST — ${platform.toUpperCase()}\\n${items.map((item, i) => `${i + 1}. [ ] ${item}`).join("\\n")}\\n\\nNo upload has been performed.`, ["Operational guidance only; not legal advice or a compliance guarantee."]);
+    return result(`PRE-PUBLISH CHECKLIST — ${platform.toUpperCase()}\n${items.map((item, i) => `${i + 1}. [ ] ${item}`).join("\n")}\n\nNo upload has been performed.`, ["Operational guidance only; not legal advice or a compliance guarantee."]);
   });
 
   server.registerTool("create_multilingual_adaptation_brief", {
@@ -127,7 +127,7 @@ export function createBenxMcpServer() {
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
   }, async ({ source_language, target_language, target_region_or_audience, tone, content_type, preserve_terms }) => {
     const terms = preserve_terms.length ? preserve_terms.join(", ") : "No fixed terms supplied";
-    return result(`LOCALIZATION BRIEF\\nContent type: ${content_type}\\nSource language: ${source_language}\\nTarget language: ${target_language}\\nTarget audience/region: ${target_region_or_audience}\\nTone: ${tone}\\nTerms to preserve: ${terms}\\n\\nADAPTATION RULES\\n- Preserve original intent and factual meaning.\\n- Adapt idioms, examples, units, and cultural references.\\n- Prefer natural spoken phrasing over literal translation.\\n- Keep product names and technical terms consistent.\\n- Flag ambiguous claims rather than silently changing meaning.\\n- Have a fluent speaker review high-impact content.`, ["This is a localization brief, not a translated output."]);
+    return result(`LOCALIZATION BRIEF\nContent type: ${content_type}\nSource language: ${source_language}\nTarget language: ${target_language}\nTarget audience/region: ${target_region_or_audience}\nTone: ${tone}\nTerms to preserve: ${terms}\n\nADAPTATION RULES\n- Preserve original intent and factual meaning.\n- Adapt idioms, examples, units, and cultural references.\n- Prefer natural spoken phrasing over literal translation.\n- Keep product names and technical terms consistent.\n- Flag ambiguous claims rather than silently changing meaning.\n- Have a fluent speaker review high-impact content.`, ["This is a localization brief, not a translated output."]);
   });
 
   return server;
