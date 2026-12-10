@@ -1,6 +1,6 @@
-# BENX AI — Public app submission checklist
+# BENX AI — Public directory submission checklist
 
-## Production identity
+## Product details
 
 - Product: BENX AI
 - Website: https://benx-ai-kabeesh395-7768.vercel.app
@@ -8,31 +8,33 @@
 - Support: https://benx-ai-kabeesh395-7768.vercel.app/support
 - Privacy: https://benx-ai-kabeesh395-7768.vercel.app/privacy
 - Terms: https://benx-ai-kabeesh395-7768.vercel.app/terms
-- Registry identity: `io.github.kabeesh395-oss/benx-ai`
+- Official MCP Registry identity: `io.github.kabeesh395-oss/benx-ai`
 
-## OpenAI Apps Directory
+## OpenAI Plugins Directory — current package flow
 
-1. Sign in to the OpenAI Platform using the developer account that will own this app.
-2. Complete individual developer identity verification and request Apps Management write access (`api.apps.write`).
-3. Create a new MCP-backed app submission and enter the production MCP endpoint above.
-4. Complete the exact domain verification challenge issued by the portal. Do not invent or pre-fill a challenge token.
-5. Scan the five tools. Confirm their descriptions and read-only annotations match the shipped implementation.
-6. Provide the website, support, privacy, and terms URLs above.
-7. Test valid and invalid tool inputs, confirm no upload/publishing claims, then submit for review.
-8. The app becomes searchable in ChatGPT only after OpenAI approves and publishes it.
+1. Build the portable Agent Plugins ZIP from `benx-ai-plugin/` using **Build BENX AI OpenAI Plugin ZIP**.
+2. Sign in to the OpenAI Platform and select the verified developer identity / organization.
+3. Complete individual or business identity verification and confirm Apps Management write permission (`api.apps.write`).
+4. Upload the ZIP artifact as a new or existing plugin.
+5. Inspect imported metadata, icon assets, the single Streamable HTTP MCP server, and no-sign-in configuration.
+6. Complete the domain challenge issued by the portal. Set the exact token in Vercel as `OPENAI_APPS_CHALLENGE_TOKEN`, deploy the latest challenge route, then verify the domain.
+7. Connect the MCP server and scan the five tools. Confirm tool names, schemas, output schemas, and read-only annotations.
+8. Verify all five positive and three negative test cases. Add an accessible video walkthrough URL in Review details; no recording has been fabricated or supplied in this repository.
+9. Resolve blocking findings, complete policy attestations, and submit for review.
+10. After approval, choose **Publish plugin**. The app is not publicly searchable before publication.
+
+## Account-owner actions / blockers
+
+- Identity verification and final submission require the account owner.
+- The portal must issue the domain challenge token; never invent it or commit it.
+- A real reviewer-accessible demo recording must be created and added in the portal.
+- Vercel deployment quota previously returned HTTP 402 with a 24-hour retry window. The current production deployment is in ERROR on an older branch commit; deploy latest main after the quota window expires.
+- Review and approval are separate from official MCP Registry publication.
 
 ## MCP Registry
 
-From this directory, run the official publisher CLI with the committed `server.json`:
+The official MCP Registry publication is separate from OpenAI's public directory listing. BENX AI is published as `io.github.kabeesh395-oss/benx-ai` version 1.0.1.
 
-```bash
-mcp-publisher validate
-mcp-publisher login github
-mcp-publisher publish
-```
+## Capability boundary
 
-The GitHub login step requires the owner to complete the device authorization. After publication, verify the listing by searching for `io.github.kabeesh395-oss/benx-ai` in the official MCP Registry.
-
-## Current capability boundary
-
-The five tools are stateless planning utilities. They do not render video, connect social accounts, upload or publish content, save drafts, translate supplied content, or independently verify facts or media rights.
+The five tools are stateless planning utilities. They do not render video, connect social accounts, upload or publish content, save drafts, execute translations, or independently verify facts or media rights.

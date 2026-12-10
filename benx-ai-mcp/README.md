@@ -1,59 +1,52 @@
-# BENX AI — Independent MCP Server
+# BENX AI
 
-A standalone, Vercel-deployable Model Context Protocol server and product website. This deployment does not depend on Floot.
+BENX AI is an independent, stateless creator-video planning assistant exposed through a public Model Context Protocol (MCP) server.
 
-## Stack
+## Capabilities
 
-- Next.js App Router
-- MCP TypeScript SDK, Streamable HTTP transport
-- Stateless read-only tools
-- Vercel Hobby-compatible deployment
+- Create timed YouTube Shorts blueprints.
+- Plan long-form videos with chapters and production notes.
+- Estimate script speaking duration.
+- Prepare multilingual adaptation briefs.
+- Build publishing-readiness checklists.
 
-## Tools
+The tools provide planning guidance only. They do not render videos, translate or dub content, connect social accounts, store drafts, upload or publish media, or independently verify facts or media rights.
 
-- `create_shorts_blueprint`
-- `create_longform_blueprint`
-- `estimate_script_runtime`
-- `create_multilingual_adaptation_brief`
-- `build_publish_checklist`
-
-## Local development
+## Run locally
 
 ```bash
 npm install
 npm run typecheck
 npm test
+npm run build
 npm run dev
 ```
 
-MCP endpoint: `POST https://benx-ai-kabeesh395-7768.vercel.app/api/mcp` (the deployment currently needs a refresh after Vercel's daily deployment API limit resets)
+The Vercel project Root Directory must be set to benx-ai-mcp. Framework: Next.js. No secrets are required for the current stateless tools. After deployment, set NEXT_PUBLIC_SITE_URL to the exact production origin and redeploy.
 
-## Deploy
+## MCP endpoint
 
-Import this repository into Vercel and set the project Root Directory to `benx-ai-mcp`. Framework: Next.js. No secrets are required for the current stateless tools. After deployment, set `NEXT_PUBLIC_SITE_URL` to the exact production origin and redeploy.
+- Production: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp
+- Transport: Streamable HTTP
+- Authentication: none
+- Official MCP Registry identity: io.github.kabeesh395-oss/benx-ai, version 1.0.1
 
-## Registry
+## Client setup
 
-The committed `server.json` contains the registry identity and production MCP URL. BENX AI v1.0.1 is already published as `io.github.kabeesh395-oss/benx-ai`. For a later release, increment the `server.json` version, create a matching `benx-ai-vX.Y.Z` tag, or run the **Publish BENX AI to MCP Registry** workflow manually. It uses GitHub OIDC (`id-token: write`), so no personal access token is stored.
+See [CLIENT-CONNECTIONS.md](docs/CLIENT-CONNECTIONS.md) for Claude, VS Code / GitHub Copilot, ChatGPT custom MCP connections, and other MCP-compatible clients. The public website exposes setup guidance at /connect.
 
+## OpenAI public Plugins Directory submission
 
-## Connect other AI clients
+The current OpenAI public directory flow requires a distributable plugin ZIP containing a portable Agent Plugins manifest and the remote MCP configuration.
 
-See [CLIENT-CONNECTIONS.md](docs/CLIENT-CONNECTIONS.md) for setup instructions for Claude, VS Code / GitHub Copilot, ChatGPT, and other MCP-compatible clients. The public website also exposes these instructions at `/connect`.
+- Package source: [benx-ai-plugin/](../benx-ai-plugin/)
+- Build workflow: [Build BENX AI OpenAI Plugin ZIP](../.github/workflows/build-openai-plugin-package.yml)
+- Submission checklist: [OpenAI submission guide](docs/openai-app-submission.md)
+- Package includes plugin.json, mcp.json, onboarding skill, listing assets, and five positive / three negative review cases.
+- The account owner must complete identity verification, upload the ZIP, complete the portal-issued domain challenge, connect and scan the MCP tools, add an accessible demo recording URL, submit for review, and publish after approval.
 
-## ChatGPT public directory submission
+Do not use the old chatgpt-app-submission.json bundle as the current plugin upload. It is retained as historical preparation material only.
 
-The OpenAI public Plugins Directory uses the OpenAI Platform submission portal and the live MCP endpoint; it does **not** require uploading a plugin ZIP.
+Official guide: https://developers.openai.com/plugins/deploy/submission
 
-- Submission materials: `chatgpt-submission/chatgpt-app-submission.json` (app info, all five tool annotations and justifications, five positive cases, and three negative cases).
-- Brand assets: `chatgpt-submission/assets/logo.svg` and `icon.svg`.
-- Publisher checklist: `chatgpt-submission/SUBMISSION.md`.
-- The **Build BENX AI ChatGPT Submission Materials** workflow creates a downloadable bundle containing those files.
-- The account owner must complete developer identity verification, enter the public MCP URL in a **With MCP** submission, configure the exact domain challenge token, scan the tools, import the JSON, submit for review, and publish after approval.
-- Official guide: https://developers.openai.com/plugins/deploy/submission
-
-BENX AI v1.0.1 is already published in the Official MCP Registry as `io.github.kabeesh395-oss/benx-ai`. That registry listing is separate from OpenAI's public directory.
-
-## Current limitations
-
-The service provides planning outputs only. It does not render, upload, publish, persist drafts, connect social accounts, translate content, or independently verify factual claims or media rights.
+The MCP Registry listing is already published. The OpenAI public directory listing is a separate submission and approval process.

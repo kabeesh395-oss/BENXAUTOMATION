@@ -1,0 +1,68 @@
+name: Build BENX AI OpenAI Plugin ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "feat/benx-ai-openai-plugin-package"]
+    paths:
+      - "benx-ai-plugin/**"
+      - ".github/workflows/build-openai-plugin-package.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate portable plugin package
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const root = 'benx-ai-plugin';
+          const manifest = JSON.parse(fs.readFileSync(path.join(root, 'plugin.json'), 'utf8'));
+          const mcp = JSON.parse(fs.readFileSync(path.join(root, 'mcp.json'), 'utf8'));
+          const server = mcp.mcpServers?.['benx-ai'];
+          const openai = manifest.extensions?.['com.openai'];
+          const positive = openai?.review?.test_cases?.positive ?? [];
+          const negative = openai?.review?.test_cases?.negative ?? [];
+          const required = [
+            'assets/logo.svg',
+            'assets/icon.svg',
+            'skills/get-started/SKILL.md'
+          ];
+          if (manifest.name !== 'benx-ai') throw new Error('Unexpected plugin name');
+          if (!server || server.type !== 'streamable-http') throw new Error('Missing Streamable HTTP MCP server');
+          if (server.url !== 'https://benx-ai-kabeesh395-7768.vercel.app/api/mcp') throw new Error('Unexpected MCP URL');
+          if (server.extensions?.['com.openai']?.auth?.type !== 'none') throw new Error('MCP auth must be none');
+          if (positive.length !== 5 || negative.length !== 3) throw new Error('Expected exactly 5 positive and 3 negative review cases');
+          for (const item of positive) {
+            if (!item.description || !item.prompt || !item.tools_triggered || !item.expected_behavior) throw new Error('Incomplete positive review case');
+          }
+          for (const item of negative) {
+            if (!item.description || !item.prompt) throw new Error('Incomplete negative review case');
+          }
+          for (const file of required) {
+            if (!fs.existsSync(path.join(root, file))) throw new Error('Missing referenced asset: ' + file);
+          }
+          for (const key of ['websiteURL','supportURL','privacyPolicyURL','termsOfServiceURL','logo','composerIcon']) {
+            const value = openai.interface?.[key];
+            if (!value) throw new Error('Missing listing field: ' + key);
+            if (key.endsWith('URL') && !value.startsWith('https://')) throw new Error('Listing URL must use HTTPS: ' + key);
+            if (['logo','composerIcon'].includes(key) && !fs.existsSync(path.join(root, value.replace(/^\.\//,'')))) throw new Error('Missing icon file: ' + value);
+          }
+          console.log('Plugin package metadata and references validated.');
+          NODE
+      - name: Build distributable ZIP
+        run: |
+          mkdir -p dist
+          cd benx-ai-plugin
+          zip -r ../dist/BENX-AI-OpenAI-Plugin-1.0.1.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BENX-AI-OpenAI-Plugin-1.0.1
+          path: dist/BENX-AI-OpenAI-Plugin-1.0.1.zip
+          if-no-files-found: error
+          retention-days: 30
