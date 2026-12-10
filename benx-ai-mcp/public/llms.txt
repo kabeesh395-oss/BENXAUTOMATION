@@ -10,6 +10,12 @@
 - Prepare multilingual localization briefs.
 - Build platform-aware pre-publication checklists.
 
+## Public MCP Registry listing
+
+- Registry name: `io.github.kabeesh395-oss/benx-ai`
+- Published version: `1.0.0`
+- Directory: https://registry.modelcontextprotocol.io/
+
 ## MCP endpoint
 
 Production MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp. The latest source changes require a new deployment before this endpoint reflects the current release.
