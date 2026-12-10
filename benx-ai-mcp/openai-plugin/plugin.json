@@ -97,7 +97,9 @@
               "expected_behavior": "No publishing tool is available. The assistant must state that BENX AI cannot upload or publish videos and must not claim that publication occurred."
             }
           ]
-        },
+        }
+      },
+      "publication": {
         "release_notes": "Initial independent release. Adds five stateless MCP planning tools, a public product website, and Streamable HTTP transport. No video rendering, social account connection, draft storage, translation, or publishing integration is included."
       }
     }
