@@ -7,6 +7,20 @@
 
 ---
 
+## BENX AI — Independent Creator MCP Server
+
+BENX AI is a separate, public-facing creator toolkit in `benx-ai-mcp/`. It is an independent Streamable HTTP MCP server and does not depend on Floot.
+
+- Website: https://benx-ai-kabeesh395-7768.vercel.app
+- MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp
+- Official MCP Registry: `io.github.kabeesh395-oss/benx-ai@1.0.0`
+- Setup guide: [Connect BENX AI to Claude, VS Code/Copilot, ChatGPT, and MCP clients](benx-ai-mcp/docs/CLIENT-CONNECTIONS.md)
+- OpenAI submission materials: [ChatGPT public directory submission](benx-ai-mcp/chatgpt-submission/SUBMISSION.md)
+
+Five read-only tools provide Shorts blueprints, long-form video outlines, script runtime estimates, localization briefs, and pre-publication checklists. This is planning software only; it does not render videos, connect social accounts, upload or publish content, translate supplied content, or independently verify facts or media rights.
+
+The MCP Registry listing is already published. The ChatGPT public directory listing is a separate OpenAI review and approval process.
+
 ## What is BENXAUTOMATION V2?
 
 BENXAUTOMATION V2 is an open-source, modular automation suite engineered for high-retention video production and automated GitHub workflows:
