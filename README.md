@@ -13,7 +13,7 @@ BENX AI is a separate, public-facing creator toolkit in `benx-ai-mcp/`. It is an
 
 - Website: https://benx-ai-kabeesh395-7768.vercel.app
 - MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp
-- Official MCP Registry: `io.github.kabeesh395-oss/benx-ai@1.0.0`
+- Official MCP Registry: `io.github.kabeesh395-oss/benx-ai@1.0.1`
 - Setup guide: [Connect BENX AI to Claude, VS Code/Copilot, ChatGPT, and MCP clients](benx-ai-mcp/docs/CLIENT-CONNECTIONS.md)
 - OpenAI submission materials: [ChatGPT public directory submission](benx-ai-mcp/chatgpt-submission/SUBMISSION.md)
 
