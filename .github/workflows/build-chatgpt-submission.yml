@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Bundle submission prefill and brand assets
-        run: zip -r BENX-AI-ChatGPT-Submission-Materials.zip chatgpt-submission
+        run: zip -r BENX-AI-ChatGPT-Submission-Materials.zip benx-ai-mcp/chatgpt-submission
       - uses: actions/upload-artifact@v4
         with:
           name: BENX-AI-ChatGPT-Submission-Materials
