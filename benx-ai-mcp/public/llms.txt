@@ -13,7 +13,7 @@
 ## Public MCP Registry listing
 
 - Registry name: `io.github.kabeesh395-oss/benx-ai`
-- Published version: `1.0.0`
+- Published version: `1.0.1`
 - Directory: https://registry.modelcontextprotocol.io/
 - Public server manifest: https://benx-ai-kabeesh395-7768.vercel.app/server.json
 
