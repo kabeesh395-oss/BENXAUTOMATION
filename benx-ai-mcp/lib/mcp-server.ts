@@ -1,0 +1,134 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+import { buildShortsTimeline, clamp, estimateRuntime } from "./blueprints";
+
+const resultSchema = z.object({ result: z.string(), notes: z.array(z.string()) });
+function result(text: string, notes: string[] = []) {
+  const structuredContent = { result: text, notes };
+  return {
+    content: [{ type: "text" as const, text: JSON.stringify(structuredContent) }],
+    structuredContent,
+  };
+}
+
+export function createBenxMcpServer() {
+  const server = new McpServer({ name: "BENX AI", version: "1.0.0" });
+
+  server.registerTool("create_shorts_blueprint", {
+    title: "Create a Shorts blueprint",
+    description: "Create a timed short-form video production structure. This is a planning blueprint, not a rendered video or fact-checked script.",
+    inputSchema: {
+      topic: z.string().min(8).max(1200),
+      audience: z.string().min(2).max(240),
+      objective: z.string().min(2).max(240),
+      duration_seconds: z.number().int().min(15).max(180),
+      tone: z.string().min(2).max(100),
+      platform: z.enum(["youtube_shorts", "instagram_reels", "tiktok", "other"]),
+    },
+    outputSchema: resultSchema,
+    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+  }, async ({ topic, audience, objective, duration_seconds, tone, platform }) => {
+    const duration = clamp(duration_seconds, 15, 180);
+    const timeline = buildShortsTimeline(duration, [
+      { name: "Hook", share: .12, purpose: "Open with a specific curiosity gap or outcome." },
+      { name: "Context", share: .16, purpose: "Establish why the viewer should care." },
+      { name: "Core value", share: .46, purpose: "Deliver the key explanation, demonstration, or story." },
+      { name: "Payoff", share: .16, purpose: "Resolve the opening promise with a concrete takeaway." },
+      { name: "Call to action", share: .10, purpose: "Offer one relevant next step; avoid engagement bait." },
+    ]);
+    const lines = timeline.map((b) => `${b.start}-${b.end}s | ${b.name}: ${b.purpose}`).join("\\n");
+    return result(`SHORT-FORM BLUEPRINT\\nPlatform: ${platform}\\nTopic: ${topic}\\nAudience: ${audience}\\nObjective: ${objective}\\nTone: ${tone}\\nTarget duration: ${duration}s\\n\\nTIMELINE\\n${lines}\\n\\nPRODUCTION NOTES\\n- Write for spoken delivery; keep one idea per sentence.\\n- Use on-screen text for names, numbers, and key phrases.\\n- Plan a meaningful visual change every 2-4 seconds.\\n- Verify factual claims and obtain rights for third-party assets before publishing.`, ["Timing is an editorial estimate.", "BENX AI does not render or upload the video."]);
+  });
+
+  server.registerTool("create_longform_blueprint", {
+    title: "Create a long-form video blueprint",
+    description: "Create a chapter structure and production plan. It does not generate or verify factual claims.",
+    inputSchema: {
+      topic: z.string().min(8).max(1200),
+      audience: z.string().min(2).max(240),
+      target_minutes: z.number().min(3).max(180),
+      central_promise: z.string().min(4).max(500),
+      tone: z.string().min(2).max(100),
+    },
+    outputSchema: resultSchema,
+    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+  }, async ({ topic, audience, target_minutes, central_promise, tone }) => {
+    const minutes = clamp(target_minutes, 3, 180);
+    const chapters: [string, number, string][] = [
+      ["Cold open", .04, "Show the outcome or strongest question."],
+      ["Promise and context", .08, "State what viewers will learn and why it matters."],
+      ["Foundations", .16, "Define terms and establish background."],
+      ["Main section A", .22, "Explain the first major idea with an example."],
+      ["Main section B", .22, "Develop the second idea and address trade-offs."],
+      ["Practical walkthrough", .18, "Apply the ideas in a concrete sequence."],
+      ["Summary and next step", .10, "Resolve the promise and summarize takeaways."],
+    ];
+    let cursor = 0;
+    const lines = chapters.map(([name, share, purpose], index) => {
+      const end = index === chapters.length - 1 ? minutes : Math.round((cursor + minutes * share) * 10) / 10;
+      const line = `${cursor.toFixed(1)}-${end.toFixed(1)} min | ${name}: ${purpose}`;
+      cursor = end;
+      return line;
+    }).join("\\n");
+    return result(`LONG-FORM BLUEPRINT\\nTopic: ${topic}\\nAudience: ${audience}\\nCentral promise: ${central_promise}\\nTone: ${tone}\\nTarget runtime: ${minutes} minutes\\n\\nCHAPTERS\\n${lines}\\n\\nPRODUCTION NOTES\\n- Give each chapter one question it must answer.\\n- Alternate explanation with examples, visuals, or demonstrations.\\n- Fact-check claims and cite primary sources where appropriate.`, ["Chapter timings are planning estimates.", "BENX AI does not record, render, or upload videos."]);
+  });
+
+  server.registerTool("estimate_script_runtime", {
+    title: "Estimate script runtime",
+    description: "Estimate spoken duration from a script word count and speaking pace.",
+    inputSchema: { script: z.string().min(1).max(30000), pace_wpm: z.number().min(80).max(240).default(145) },
+    outputSchema: resultSchema,
+    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+  }, async ({ script, pace_wpm }) => {
+    const estimate = estimateRuntime(script, pace_wpm);
+    return result(`SCRIPT RUNTIME ESTIMATE\\nWord count: ${estimate.words}\\nSpeaking pace: ${pace_wpm} words/minute\\nEstimated duration: ${estimate.minutes}m ${estimate.remainingSeconds}s\\nSuggested recording window: ${Math.ceil(estimate.seconds * 1.12)} seconds including pauses.`, ["Actual runtime varies with pauses, delivery, language, and editing."]);
+  });
+
+  server.registerTool("build_publish_checklist", {
+    title: "Build a publishing checklist",
+    description: "Create a platform-aware pre-publication checklist. It does not upload content, grant rights, or provide legal certification.",
+    inputSchema: {
+      platform: z.enum(["youtube", "youtube_shorts", "instagram_reels", "tiktok", "other"]),
+      has_third_party_assets: z.boolean(),
+      has_sponsorship: z.boolean(),
+      includes_ai_generated_media: z.boolean(),
+      has_claims_about_real_people_or_events: z.boolean(),
+    },
+    outputSchema: resultSchema,
+    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+  }, async ({ platform, has_third_party_assets, has_sponsorship, includes_ai_generated_media, has_claims_about_real_people_or_events }) => {
+    const items = [
+      "Review the final cut, captions, audio levels, crop, and opening frame.",
+      "Confirm title, description, thumbnail, audience setting, and destination account.",
+      "Check current platform rules and format/disclosure requirements.",
+      "Confirm music, footage, images, fonts, and other assets are original or properly licensed.",
+      "Check captions and on-screen text for spelling, readability, and accessibility.",
+    ];
+    if (has_third_party_assets) items.push("Record the source and license/permission for every third-party asset.");
+    if (has_sponsorship) items.push("Review sponsorship terms and add required paid-promotion disclosures.");
+    if (includes_ai_generated_media) items.push("Review current synthetic/altered-media disclosure rules.");
+    if (has_claims_about_real_people_or_events) items.push("Verify claims against reliable primary sources; remove unsupported claims.");
+    items.push("Preview the scheduled/public version and verify account, visibility, and publication time.");
+    return result(`PRE-PUBLISH CHECKLIST — ${platform.toUpperCase()}\\n${items.map((item, i) => `${i + 1}. [ ] ${item}`).join("\\n")}\\n\\nNo upload has been performed.`, ["Operational guidance only; not legal advice or a compliance guarantee."]);
+  });
+
+  server.registerTool("create_multilingual_adaptation_brief", {
+    title: "Create a multilingual adaptation brief",
+    description: "Prepare localization instructions. It does not itself translate the supplied content.",
+    inputSchema: {
+      source_language: z.string().min(2).max(80),
+      target_language: z.string().min(2).max(80),
+      target_region_or_audience: z.string().min(2).max(160),
+      tone: z.string().min(2).max(100),
+      content_type: z.enum(["short_video_script", "long_video_script", "caption", "description", "story"]),
+      preserve_terms: z.array(z.string().max(80)).max(30),
+    },
+    outputSchema: resultSchema,
+    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+  }, async ({ source_language, target_language, target_region_or_audience, tone, content_type, preserve_terms }) => {
+    const terms = preserve_terms.length ? preserve_terms.join(", ") : "No fixed terms supplied";
+    return result(`LOCALIZATION BRIEF\\nContent type: ${content_type}\\nSource language: ${source_language}\\nTarget language: ${target_language}\\nTarget audience/region: ${target_region_or_audience}\\nTone: ${tone}\\nTerms to preserve: ${terms}\\n\\nADAPTATION RULES\\n- Preserve original intent and factual meaning.\\n- Adapt idioms, examples, units, and cultural references.\\n- Prefer natural spoken phrasing over literal translation.\\n- Keep product names and technical terms consistent.\\n- Flag ambiguous claims rather than silently changing meaning.\\n- Have a fluent speaker review high-impact content.`, ["This is a localization brief, not a translated output."]);
+  });
+
+  return server;
+}
