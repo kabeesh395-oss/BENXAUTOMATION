@@ -1,0 +1,23 @@
+# BENX AI
+
+> Independent creator-workflow tools exposed through a public Model Context Protocol (MCP) server.
+
+## Capabilities
+
+- Create timed short-form video blueprints.
+- Create chapter-based long-form video blueprints.
+- Estimate spoken script runtime from word count and speaking pace.
+- Prepare multilingual localization briefs.
+- Build platform-aware pre-publication checklists.
+
+## MCP endpoint
+
+Production MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp. The latest source changes require a new deployment before this endpoint reflects the current release.
+
+## Limitations
+
+This release is a stateless planning toolkit. It does not render videos, connect social accounts, upload or publish content, store drafts, translate content itself, or independently verify facts or media rights.
+
+## Human review
+
+Review all generated plans, factual claims, asset permissions, and platform requirements before publishing.

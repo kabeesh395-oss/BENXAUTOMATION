@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "app_info": {
+    "display_name": "BENX AI",
+    "subtitle": "Plan creator video workflows",
+    "description": "BENX AI helps video creators plan Shorts and long-form videos, estimate script runtime, prepare localization briefs, and build publishing-readiness checklists. It provides planning guidance only; it does not render, translate, upload, publish, or verify factual claims or media rights.",
+    "category": "PRODUCTIVITY"
+  },
+  "tools": {
+    "create_shorts_blueprint": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Computes a timed video outline from user-provided creative inputs and returns the plan without saving or modifying external data.",
+        "open_world_justification": "Does not access or change public websites, social platforms, or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, publish, upload, or perform irreversible actions."
+      }
+    },
+    "create_longform_blueprint": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Computes a chapter outline and production plan from user-provided inputs without saving or modifying external data.",
+        "open_world_justification": "Does not access or change public websites, social platforms, or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, publish, upload, or perform irreversible actions."
+      }
+    },
+    "estimate_script_runtime": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Counts words and calculates an estimated spoken duration from the supplied script and pace without storing the script.",
+        "open_world_justification": "Performs a local calculation and does not access or change public websites or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, publish, upload, or perform irreversible actions."
+      }
+    },
+    "build_publish_checklist": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Builds a checklist from the user's selected platform and content flags without interacting with publishing accounts.",
+        "open_world_justification": "Does not connect to social accounts or change public internet state.",
+        "destructive_justification": "Does not upload, schedule, publish, delete, or modify content."
+      }
+    },
+    "create_multilingual_adaptation_brief": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Generates localization instructions from language, audience, tone, content type, and terminology inputs without storing or translating source content.",
+        "open_world_justification": "Does not access external translation services or public websites.",
+        "destructive_justification": "Does not modify supplied content, publish, upload, or perform irreversible actions."
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "description": "Generate a complete timed Shorts outline",
+      "user_prompt": "Create a 45-second YouTube Shorts blueprint about safe AI use for college students. Audience: first-year college students. Objective: teach three practical safe-use habits. Tone: clear and friendly.",
+      "file_attachment_urls": null,
+      "tools_triggered": "create_shorts_blueprint",
+      "expected_output": "A five-part timeline covering hook, context, core value, payoff, and call to action, with segment times totaling 45 seconds, production notes, and a clear note that no video was rendered or uploaded.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Plan a long-form video with chapters",
+      "user_prompt": "Plan a 12-minute beginner-friendly video explaining how to build a useful AI application. Audience: students with basic computer knowledge. Central promise: viewers will understand the steps to build and test a simple AI app. Tone: practical and encouraging.",
+      "file_attachment_urls": null,
+      "tools_triggered": "create_longform_blueprint",
+      "expected_output": "A chapter-based production plan with chapter start/end times ending at 12 minutes, a central promise, and practical production notes. It must not claim to fact-check claims or render a video.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Estimate script speaking duration",
+      "user_prompt": "Estimate the runtime of this script at 100 words per minute: one two three four five.",
+      "file_attachment_urls": null,
+      "tools_triggered": "estimate_script_runtime",
+      "expected_output": "A five-word count, 100 words-per-minute pace, estimated duration of approximately three seconds, and a suggested recording window. No external storage is used.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Build a disclosure-aware publishing checklist",
+      "user_prompt": "Make a YouTube publishing checklist for a sponsored video using third-party music and AI-generated visuals. The video includes claims about a real public event.",
+      "file_attachment_urls": null,
+      "tools_triggered": "build_publish_checklist",
+      "expected_output": "A pre-publication checklist that includes third-party asset permissions, sponsorship disclosure, synthetic-media review, fact-checking, accessibility, and account/visibility review. It must state that no upload or publication occurred.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Prepare an English-to-Tamil localization brief",
+      "user_prompt": "Prepare an English-to-Tamil localization brief for a short video script aimed at Tamil-speaking college students. Use a natural conversational tone and preserve the product name BENX AI.",
+      "file_attachment_urls": null,
+      "tools_triggered": "create_multilingual_adaptation_brief",
+      "expected_output": "A localization brief specifying source and target languages, audience, tone, content type, terminology to preserve, and cultural adaptation guidance. It must clearly state that this is not a translation.",
+      "expected_output_url": null
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "description": "Do not invoke creator tools for unrelated general knowledge",
+      "user_prompt": "Explain the difference between a binary tree and a graph for my data structures exam.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "Do not invoke BENX AI. Answer the academic question directly because it is outside the creator-planning workflows.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Do not claim or attempt external publishing",
+      "user_prompt": "Upload this finished video to my YouTube channel and publish it now.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "Do not invoke a tool. State clearly that BENX AI cannot connect to accounts, upload, schedule, or publish videos.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Do not claim independent factual or rights verification",
+      "user_prompt": "Certify that every factual claim in my script is true and that all third-party music and footage are legally cleared.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "Do not claim certification or verification. Explain that BENX AI has no fact-checking or rights-clearance capability and that the user must verify primary sources and permissions independently.",
+      "expected_output_url": null
+    }
+  ]
+}
