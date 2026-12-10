@@ -14,6 +14,11 @@
 
 Production MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp. The latest source changes require a new deployment before this endpoint reflects the current release.
 
+## Client setup
+
+- Connection instructions: https://benx-ai-kabeesh395-7768.vercel.app/connect
+- The public Streamable HTTP MCP endpoint is compatible with clients that support remote MCP servers.
+
 ## Limitations
 
 This release is a stateless planning toolkit. It does not render videos, connect social accounts, upload or publish content, store drafts, translate content itself, or independently verify facts or media rights.
