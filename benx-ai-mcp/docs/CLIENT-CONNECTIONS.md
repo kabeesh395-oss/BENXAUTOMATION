@@ -8,7 +8,7 @@ It exposes five planning tools: Shorts blueprints, long-form blueprints, script 
 
 ## Official MCP Registry
 
-BENX AI is published as `io.github.kabeesh395-oss/benx-ai` version `1.0.0`. Search for that exact name at https://registry.modelcontextprotocol.io/.
+BENX AI is published as `io.github.kabeesh395-oss/benx-ai` version `1.0.1`. Search for that exact name at https://registry.modelcontextprotocol.io/.
 
 ## GitHub MCP Registry / VS Code and Copilot directory
 
