@@ -13,14 +13,14 @@ This folder is the portable OpenAI plugin package root. Zip the CONTENTS of `ope
 1. Deploy the latest source to the stable production domain.
 2. Confirm `https://benx-ai-kabeesh395-7768.vercel.app/api/mcp` is publicly reachable and passes MCP initialization/tool tests.
 3. OpenAI's portal will issue a domain challenge. Set that exact token as the Vercel production environment variable `OPENAI_APPS_CHALLENGE_TOKEN`. The route `/.well-known/openai-apps-challenge` returns only the exact token as plain text. Do not include quotes, JSON, or extra text.
-4. Record a short reviewer demo showing the website, MCP connection, and all five tools. Upload it to a stable reviewer-accessible URL, then add it as `extensions.com.openai.review.demo_recording_url` in `plugin.json` and rebuild the ZIP. No demo URL has been invented or inserted.
 5. Verify the developer identity as an individual in the OpenAI Platform. The displayed developer name must match the verified identity. Request Apps Management Write (`api.apps.write`) if the account is not an organization owner.
 6. Upload the ZIP in the Plugins directory portal. Connect the MCP server, complete domain verification, wait for the tool scan, and inspect every tool's schemas and annotations.
 7. In the review form, explain the annotations for each tool:
    - `readOnlyHint: true`: every tool only computes and returns a planning result; it does not write external state or persist data.
    - `openWorldHint: false`: no tool accesses the public internet or open-ended external systems.
    - `destructiveHint: false`: no tool deletes, overwrites, uploads, publishes, or performs irreversible actions.
-8. Submit for review only after the demo URL, challenge, tool scan, listing metadata, and policy attestations are complete. After approval, choose Publish plugin.
+8. Upload `chatgpt-app-submission.json` in the submission form to prefill the app info, tool justifications, and five positive / three negative test cases. Review every imported value against the live MCP scan.
+9. Submit for review only after the challenge, tool scan, listing metadata, test cases, and policy attestations are complete. After approval, choose Publish plugin.
 
 ## Current product boundary
 
@@ -28,4 +28,4 @@ The five tools are stateless planning utilities. They do not render videos, conn
 
 ## Official requirements
 
-The public directory requires verified developer identity, website/support/privacy/terms URLs, exactly five positive and three negative review cases, release notes, a demo recording, a public production MCP endpoint, domain verification, and a successful current tool scan. Review and approval are separate from publishing.
+The public directory requires verified developer identity, website/support/privacy/terms URLs, exactly five positive and three negative review cases, release notes, a public production MCP endpoint, domain verification, accurate tool annotations, and a successful current tool scan. Review and approval are separate from publishing.
