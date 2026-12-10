@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kabeesh395-oss/benx-ai",
   "title": "BENX AI",
-  "description": "Creator tools for short-form and long-form video planning, script runtime estimates, localization briefs, and publishing-readiness checklists.",
+  "description": "Stateless creator tools for video planning, script timing, localization, and publishing checklists.",
   "version": "1.0.0",
   "remotes": [
     {
