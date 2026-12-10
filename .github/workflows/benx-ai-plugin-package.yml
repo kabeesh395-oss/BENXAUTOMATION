@@ -25,3 +25,9 @@ jobs:
           path: BENX-AI-OpenAI-Plugin.zip
           if-no-files-found: error
           retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BENX-AI-ChatGPT-Submission-JSON
+          path: benx-ai-mcp/openai-plugin/chatgpt-app-submission.json
+          if-no-files-found: error
+          retention-days: 30
