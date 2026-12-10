@@ -97,7 +97,9 @@
               "expected_behavior": "No fact-checking or rights-verification tool is available. The assistant must not claim verification or legal clearance and should direct the user to check primary sources and permissions."
             }
           ]
-        }
+        },
+        "commerce": false,
+        "commerce_description": "BENX AI does not sell products or process payments."
       },
       "publication": {
         "release_notes": "Initial independent release. Adds five stateless MCP planning tools, a public product website, and Streamable HTTP transport. No video rendering, social account connection, draft storage, translation, or publishing integration is included."
