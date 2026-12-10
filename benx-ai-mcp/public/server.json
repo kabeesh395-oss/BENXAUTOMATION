@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kabeesh395-oss/benx-ai",
+  "title": "BENX AI",
+  "description": "Creator tools for short-form and long-form video planning, script runtime estimates, localization briefs, and publishing-readiness checklists.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://benx-ai-kabeesh395-7768.vercel.app/api/mcp"
+    }
+  ]
+}
