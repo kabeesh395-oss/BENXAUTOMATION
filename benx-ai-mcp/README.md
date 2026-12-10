@@ -41,16 +41,18 @@ The committed `server.json` contains the registry identity and production MCP UR
 
 See [CLIENT-CONNECTIONS.md](docs/CLIENT-CONNECTIONS.md) for setup instructions for Claude, VS Code / GitHub Copilot, ChatGPT, and other MCP-compatible clients. The public website also exposes these instructions at `/connect`.
 
-## ChatGPT / Codex public plugin submission
+## ChatGPT public directory submission
 
-- Portable Agent Plugins package: `openai-plugin/plugin.json`, `openai-plugin/mcp.json`, and `openai-plugin/assets/`.
-- Submission prefill: `openai-plugin/chatgpt-app-submission.json` (five positive cases, three negative cases, and explicit justifications for all five tool annotations).
-- The **Build BENX AI OpenAI Plugin ZIP** workflow publishes two separate artifacts: `BENX-AI-OpenAI-Plugin` and `BENX-AI-ChatGPT-Submission-JSON`.
-- Upload the plugin ZIP through the OpenAI Platform plugin submission portal. Upload the submission JSON in the testing/app-info import step. Complete developer identity verification and the exact domain challenge, scan the live MCP tools, then submit for review. OpenAI approval and a separate Publish action are required before directory search can find BENX AI.
-- BENX AI v1.0.0 is already published as `io.github.kabeesh395-oss/benx-ai`. For a later release, increment the `server.json` version and create a matching `benx-ai-vX.Y.Z` tag, or run **Publish BENX AI to MCP Registry** manually. The workflow uses GitHub OIDC and no stored personal access token.
-- Official instructions: https://developers.openai.com/plugins/deploy/submission
+The OpenAI public Plugins Directory uses the OpenAI Platform submission portal and the live MCP endpoint; it does **not** require uploading a plugin ZIP.
 
-The initial MCP Registry release was published successfully as `io.github.kabeesh395-oss/benx-ai@1.0.0`. Search for that exact server name in the official registry.
+- Submission materials: `chatgpt-submission/chatgpt-app-submission.json` (app info, all five tool annotations and justifications, five positive cases, and three negative cases).
+- Brand assets: `chatgpt-submission/assets/logo.svg` and `icon.svg`.
+- Publisher checklist: `chatgpt-submission/SUBMISSION.md`.
+- The **Build BENX AI ChatGPT Submission Materials** workflow creates a downloadable bundle containing those files.
+- The account owner must complete developer identity verification, enter the public MCP URL in a **With MCP** submission, configure the exact domain challenge token, scan the tools, import the JSON, submit for review, and publish after approval.
+- Official guide: https://developers.openai.com/plugins/deploy/submission
+
+BENX AI v1.0.0 is already published in the Official MCP Registry as `io.github.kabeesh395-oss/benx-ai`. That registry listing is separate from OpenAI's public directory.
 
 ## Current limitations
 
