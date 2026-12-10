@@ -26,7 +26,7 @@ npm test
 npm run dev
 ```
 
-MCP endpoint: `POST /api/mcp`
+MCP endpoint: `POST https://benx-ai-kabeesh395-7768.vercel.app/api/mcp` (the deployment currently needs a refresh after Vercel's daily deployment API limit resets)
 
 ## Deploy
 
@@ -34,7 +34,7 @@ Import this repository into Vercel and set the project Root Directory to `benx-a
 
 ## Registry
 
-Copy `server.json.example` to `server.json`, replace the URL with the production `/api/mcp` endpoint, then validate and publish with the official `mcp-publisher` CLI using the verified GitHub namespace.
+The committed `server.json` contains the registry identity and production MCP URL. Run `mcp-publisher validate`, `mcp-publisher login github`, then `mcp-publisher publish`; complete the GitHub device authorization when prompted. Verify the resulting listing before claiming public discovery.
 
 ## Current limitations
 
