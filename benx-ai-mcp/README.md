@@ -37,6 +37,10 @@ Import this repository into Vercel and set the project Root Directory to `benx-a
 The committed `server.json` contains the registry identity and production MCP URL. After the latest production deployment is live, run the GitHub Actions workflow **Publish BENX AI to MCP Registry** from the repository's Actions tab. It validates the manifest and authenticates with GitHub OIDC (`id-token: write`), so no personal access token is stored. Verify the resulting listing before claiming public discovery.
 
 
+## Connect other AI clients
+
+See [CLIENT-CONNECTIONS.md](docs/CLIENT-CONNECTIONS.md) for setup instructions for Claude, VS Code / GitHub Copilot, ChatGPT, and other MCP-compatible clients. The public website also exposes these instructions at `/connect`.
+
 ## ChatGPT / Codex public plugin submission
 
 - Portable Agent Plugins package: `openai-plugin/plugin.json`, `openai-plugin/mcp.json`, and `openai-plugin/assets/`.
