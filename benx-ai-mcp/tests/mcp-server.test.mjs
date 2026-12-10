@@ -41,9 +41,10 @@ test("runtime tool returns structured estimate data", async () => {
       name: "estimate_script_runtime",
       arguments: { script: "one two three four five", pace_wpm: 100 },
     });
-    assert.equal(result.isError, false);
-    assert.match(result.structuredContent.result, /Word count: 5/);
-    assert.match(result.structuredContent.result, /Estimated duration: 0m 3s/);
+    assert.notEqual(result.isError, true);
+    const payload = JSON.parse(result.content[0].text);
+    assert.match(payload.result, /Word count: 5/);
+    assert.match(payload.result, /Estimated duration: 0m 3s/);
   } finally {
     await client.close();
     await server.close();
