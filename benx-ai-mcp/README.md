@@ -34,7 +34,7 @@ Import this repository into Vercel and set the project Root Directory to `benx-a
 
 ## Registry
 
-The committed `server.json` contains the registry identity and production MCP URL. After the latest production deployment is live, run the GitHub Actions workflow **Publish BENX AI to MCP Registry** from the repository's Actions tab. It validates the manifest and authenticates with GitHub OIDC (`id-token: write`), so no personal access token is stored. Verify the resulting listing before claiming public discovery.
+The committed `server.json` contains the registry identity and production MCP URL. BENX AI v1.0.0 is already published as `io.github.kabeesh395-oss/benx-ai`. For a later release, increment the `server.json` version, create a matching `benx-ai-vX.Y.Z` tag, or run the **Publish BENX AI to MCP Registry** workflow manually. It uses GitHub OIDC (`id-token: write`), so no personal access token is stored.
 
 
 ## Connect other AI clients
