@@ -36,6 +36,16 @@ Import this repository into Vercel and set the project Root Directory to `benx-a
 
 The committed `server.json` contains the registry identity and production MCP URL. After the latest production deployment is live, run the GitHub Actions workflow **Publish BENX AI to MCP Registry** from the repository's Actions tab. It validates the manifest and authenticates with GitHub OIDC (`id-token: write`), so no personal access token is stored. Verify the resulting listing before claiming public discovery.
 
+
+## ChatGPT / Codex public plugin submission
+
+- Portable Agent Plugins package: `openai-plugin/plugin.json`, `openai-plugin/mcp.json`, and `openai-plugin/assets/`.
+- Submission prefill: `openai-plugin/chatgpt-app-submission.json` (five positive cases, three negative cases, and explicit justifications for all five tool annotations).
+- The **Build BENX AI OpenAI Plugin ZIP** workflow publishes two separate artifacts: `BENX-AI-OpenAI-Plugin` and `BENX-AI-ChatGPT-Submission-JSON`.
+- Upload the plugin ZIP through the OpenAI Platform plugin submission portal. Upload the submission JSON in the testing/app-info import step. Complete developer identity verification and the exact domain challenge, scan the live MCP tools, then submit for review. OpenAI approval and a separate Publish action are required before directory search can find BENX AI.
+- The MCP Registry has a separate manual workflow: **Publish BENX AI to MCP Registry**. Run it only after the public endpoint is live and the manifest validates.
+- Official instructions: https://developers.openai.com/plugins/deploy/submission
+
 ## Current limitations
 
 The service provides planning outputs only. It does not render, upload, publish, persist drafts, connect social accounts, translate content, or independently verify factual claims or media rights.
