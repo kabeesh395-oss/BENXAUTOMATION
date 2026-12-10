@@ -1,0 +1,25 @@
+name: Build BENX AI ChatGPT Submission Materials
+
+on:
+  push:
+    paths:
+      - "benx-ai-mcp/chatgpt-submission/**"
+      - ".github/workflows/build-chatgpt-submission.yml"
+  pull_request:
+    paths:
+      - "benx-ai-mcp/chatgpt-submission/**"
+      - ".github/workflows/build-chatgpt-submission.yml"
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle submission prefill and brand assets
+        run: zip -r BENX-AI-ChatGPT-Submission-Materials.zip chatgpt-submission
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BENX-AI-ChatGPT-Submission-Materials
+          path: BENX-AI-ChatGPT-Submission-Materials.zip
+          if-no-files-found: error
+          retention-days: 30
