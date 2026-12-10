@@ -3,6 +3,9 @@ name: Publish BENX AI to MCP Registry
 on:
   workflow_dispatch:
   push:
+    branches: [main]
+    paths:
+      - "benx-ai-mcp/server.json"
     tags:
       - "benx-ai-v*"
 
