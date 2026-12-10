@@ -50,6 +50,8 @@ See [CLIENT-CONNECTIONS.md](docs/CLIENT-CONNECTIONS.md) for setup instructions f
 - The MCP Registry has a separate manual workflow: **Publish BENX AI to MCP Registry**. Run it only after the public endpoint is live and the manifest validates.
 - Official instructions: https://developers.openai.com/plugins/deploy/submission
 
+The initial MCP Registry release was published successfully as `io.github.kabeesh395-oss/benx-ai@1.0.0`. Search for that exact server name in the official registry.
+
 ## Current limitations
 
 The service provides planning outputs only. It does not render, upload, publish, persist drafts, connect social accounts, translate content, or independently verify factual claims or media rights.
