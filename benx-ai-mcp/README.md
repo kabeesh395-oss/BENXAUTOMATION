@@ -34,7 +34,7 @@ Import this repository into Vercel and set the project Root Directory to `benx-a
 
 ## Registry
 
-The committed `server.json` contains the registry identity and production MCP URL. BENX AI v1.0.0 is already published as `io.github.kabeesh395-oss/benx-ai`. For a later release, increment the `server.json` version, create a matching `benx-ai-vX.Y.Z` tag, or run the **Publish BENX AI to MCP Registry** workflow manually. It uses GitHub OIDC (`id-token: write`), so no personal access token is stored.
+The committed `server.json` contains the registry identity and production MCP URL. BENX AI v1.0.1 is already published as `io.github.kabeesh395-oss/benx-ai`. For a later release, increment the `server.json` version, create a matching `benx-ai-vX.Y.Z` tag, or run the **Publish BENX AI to MCP Registry** workflow manually. It uses GitHub OIDC (`id-token: write`), so no personal access token is stored.
 
 
 ## Connect other AI clients
@@ -52,7 +52,7 @@ The OpenAI public Plugins Directory uses the OpenAI Platform submission portal a
 - The account owner must complete developer identity verification, enter the public MCP URL in a **With MCP** submission, configure the exact domain challenge token, scan the tools, import the JSON, submit for review, and publish after approval.
 - Official guide: https://developers.openai.com/plugins/deploy/submission
 
-BENX AI v1.0.0 is already published in the Official MCP Registry as `io.github.kabeesh395-oss/benx-ai`. That registry listing is separate from OpenAI's public directory.
+BENX AI v1.0.1 is already published in the Official MCP Registry as `io.github.kabeesh395-oss/benx-ai`. That registry listing is separate from OpenAI's public directory.
 
 ## Current limitations
 
