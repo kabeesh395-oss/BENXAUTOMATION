@@ -24,4 +24,13 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
       - run: npm test
+      - name: Validate plugin package metadata
+        run: |
+          node -e 'const fs=require("node:fs"); const p=JSON.parse(fs.readFileSync("openai-plugin/plugin.json","utf8")); const m=JSON.parse(fs.readFileSync("openai-plugin/mcp.json","utf8")); const r=p.extensions["com.openai"].review.test_cases; if(r.positive.length!==5 || r.negative.length!==3) throw new Error("OpenAI review package must contain exactly 5 positive and 3 negative cases"); if(!m.mcpServers["benx-ai"]) throw new Error("Missing BENX AI MCP server configuration");'
+      - name: Validate MCP Registry manifest
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
+          tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp mcp-publisher
+          chmod +x /tmp/mcp-publisher
+          /tmp/mcp-publisher validate server.json
       - run: npm run build
