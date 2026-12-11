@@ -12,11 +12,11 @@ function result(text: string, notes: string[] = []) {
 }
 
 export function createBenxMcpServer() {
-  const server = new McpServer({ name: "BENX AI", version: "1.0.2" });
+  const server = new McpServer({ name: "BENX AI", version: "1.0.3" });
 
   server.registerTool("create_shorts_blueprint", {
     title: "Create a Shorts blueprint",
-    description: "Create a timed short-form video production structure. This is a planning blueprint, not a rendered video or fact-checked script.",
+    description: "Build a timestamped production outline for a 15–180 second vertical video. Use it when a creator needs a structured hook, context, core value, payoff, and call to action. Returns segment timings and practical production notes; it does not write a complete script, render a video, upload content, or verify factual claims.",
     inputSchema: {
       topic: z.string().min(8).max(1200).describe("Video subject or idea to structure. Provide 8–1,200 characters."),
       audience: z.string().min(2).max(240).describe("Intended viewer group, including relevant knowledge level or interests (2–240 characters)."),
@@ -26,7 +26,7 @@ export function createBenxMcpServer() {
       platform: z.enum(["youtube_shorts", "instagram_reels", "tiktok", "other"]).describe("Destination format: youtube_shorts, instagram_reels, tiktok, or other."),
     },
     outputSchema: resultSchema,
-    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false, destructiveHint: false },
   }, async ({ topic, audience, objective, duration_seconds, tone, platform }) => {
     const duration = clamp(duration_seconds, 15, 180);
     const timeline = buildShortsTimeline(duration, [
@@ -42,7 +42,7 @@ export function createBenxMcpServer() {
 
   server.registerTool("create_longform_blueprint", {
     title: "Create a long-form video blueprint",
-    description: "Create a chapter structure and production plan. It does not generate or verify factual claims.",
+    description: "Build a chapter-by-chapter outline for a 3–180 minute video. Use it when a creator needs a narrative structure, chapter timing, and a practical walkthrough plan. Returns chapter ranges and production guidance; it does not write the full narration, render or upload a video, or fact-check claims.",
     inputSchema: {
       topic: z.string().min(8).max(1200).describe("Video subject or idea to structure. Provide 8–1,200 characters."),
       audience: z.string().min(2).max(240).describe("Intended viewer group, including relevant knowledge level or interests (2–240 characters)."),
@@ -75,7 +75,7 @@ export function createBenxMcpServer() {
 
   server.registerTool("estimate_script_runtime", {
     title: "Estimate script runtime",
-    description: "Estimate spoken duration from a script word count and speaking pace.",
+    description: "Estimate how long supplied narration will take to speak using its word count and a configurable words-per-minute rate. Use it when planning a recording, edit, or target runtime. Returns word count, estimated duration, and a recording window; it does not measure an audio recording or account precisely for pauses and editing.",
     inputSchema: { script: z.string().min(1).max(30000).describe("Complete spoken script text to estimate; 1–30,000 characters."), pace_wpm: z.number().min(80).max(240).default(145).describe("Estimated speaking speed in words per minute; allowed range is 80–240 and default is 145.") },
     outputSchema: resultSchema,
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
@@ -86,7 +86,7 @@ export function createBenxMcpServer() {
 
   server.registerTool("build_publish_checklist", {
     title: "Build a publishing checklist",
-    description: "Create a platform-aware pre-publication checklist. It does not upload content, grant rights, or provide legal certification.",
+    description: "Generate a pre-publication checklist tailored to YouTube, Shorts, Reels, TikTok, or another destination. Use it to review asset rights, sponsorship disclosures, AI-media notices, factual claims, accessibility, and publishing settings. Returns actionable checklist items based on the supplied yes/no flags; it does not upload content, grant rights, or certify legal or platform compliance.",
     inputSchema: {
       platform: z.enum(["youtube", "youtube_shorts", "instagram_reels", "tiktok", "other"]).describe("Publishing destination: youtube, youtube_shorts, instagram_reels, tiktok, or other."),
       has_third_party_assets: z.boolean().describe("Whether the content includes assets created or owned by someone else, such as music, footage, images, or fonts."),
@@ -114,7 +114,7 @@ export function createBenxMcpServer() {
 
   server.registerTool("create_multilingual_adaptation_brief", {
     title: "Create a multilingual adaptation brief",
-    description: "Prepare localization instructions. It does not itself translate the supplied content.",
+    description: "Create a localization plan for adapting creator content between languages and target audiences. Use it before translating scripts, captions, descriptions, or stories to preserve meaning, terminology, tone, and cultural context. Returns adaptation rules and terms to preserve; it does not translate the source text or certify linguistic accuracy.",
     inputSchema: {
       source_language: z.string().min(2).max(80).describe("Language of the original content, preferably a language name or locale (2–80 characters)."),
       target_language: z.string().min(2).max(80).describe("Language to adapt the content into, preferably a language name or locale (2–80 characters)."),

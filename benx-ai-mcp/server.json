@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kabeesh395-oss/benx-ai",
   "title": "BENX AI",
-  "description": "Creator video planning, timing, localization, and publishing-readiness tools.",
-  "version": "1.0.2",
+  "description": "Free creator tools for video blueprints, script timing, localization, and publishing checklists.",
+  "version": "1.0.3",
   "remotes": [
     {
       "type": "streamable-http",
@@ -18,8 +18,8 @@
   "websiteUrl": "https://benx-ai.vercel.app",
   "icons": [
     {
-      "src": "https://benx-ai.vercel.app/benx-ai-icon.svg",
-      "mimeType": "image/svg+xml",
+      "src": "https://benx-ai.vercel.app/benx-ai-icon.png",
+      "mimeType": "image/png",
       "sizes": [
         "512x512"
       ]
