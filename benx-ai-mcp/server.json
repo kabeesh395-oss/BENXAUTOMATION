@@ -3,11 +3,11 @@
   "name": "io.github.kabeesh395-oss/benx-ai",
   "title": "BENX AI",
   "description": "Creator video planning, timing, localization, and publishing-readiness tools.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://benx-ai-kabeesh395-7768.vercel.app/api/mcp"
+      "url": "https://benx-ai.vercel.app/api/mcp"
     }
   ],
   "repository": {
@@ -15,5 +15,14 @@
     "source": "github",
     "subfolder": "benx-ai-mcp"
   },
-  "websiteUrl": "https://benx-ai-kabeesh395-7768.vercel.app"
+  "websiteUrl": "https://benx-ai.vercel.app",
+  "icons": [
+    {
+      "src": "https://benx-ai.vercel.app/benx-ai-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ]
 }
