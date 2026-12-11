@@ -4,6 +4,7 @@
 
 [![CI — Tests](https://github.com/kabeesh395-oss/BENXAUTOMATION/actions/workflows/ci.yml/badge.svg)](https://github.com/kabeesh395-oss/BENXAUTOMATION/actions/workflows/ci.yml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![mcptry](https://mcptry.com/badge/io.github.kabeesh395-oss/benx-ai)](https://mcptry.com/servers/io.github.kabeesh395-oss/benx-ai)
 
 ---
 
