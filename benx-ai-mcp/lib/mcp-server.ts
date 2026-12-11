@@ -12,18 +12,18 @@ function result(text: string, notes: string[] = []) {
 }
 
 export function createBenxMcpServer() {
-  const server = new McpServer({ name: "BENX AI", version: "1.0.0" });
+  const server = new McpServer({ name: "BENX AI", version: "1.0.2" });
 
   server.registerTool("create_shorts_blueprint", {
     title: "Create a Shorts blueprint",
     description: "Create a timed short-form video production structure. This is a planning blueprint, not a rendered video or fact-checked script.",
     inputSchema: {
-      topic: z.string().min(8).max(1200),
-      audience: z.string().min(2).max(240),
-      objective: z.string().min(2).max(240),
-      duration_seconds: z.number().int().min(15).max(180),
-      tone: z.string().min(2).max(100),
-      platform: z.enum(["youtube_shorts", "instagram_reels", "tiktok", "other"]),
+      topic: z.string().min(8).max(1200).describe("Video subject or idea to structure. Provide 8–1,200 characters."),
+      audience: z.string().min(2).max(240).describe("Intended viewer group, including relevant knowledge level or interests (2–240 characters)."),
+      objective: z.string().min(2).max(240).describe("Primary outcome for the video, such as explain, teach, entertain, or drive an action (2–240 characters)."),
+      duration_seconds: z.number().int().min(15).max(180).describe("Target video duration in whole seconds; allowed range is 15–180."),
+      tone: z.string().min(2).max(100).describe("Desired delivery style, such as energetic, educational, conversational, or documentary (2–100 characters)."),
+      platform: z.enum(["youtube_shorts", "instagram_reels", "tiktok", "other"]).describe("Destination format: youtube_shorts, instagram_reels, tiktok, or other."),
     },
     outputSchema: resultSchema,
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
@@ -46,8 +46,8 @@ export function createBenxMcpServer() {
     inputSchema: {
       topic: z.string().min(8).max(1200),
       audience: z.string().min(2).max(240),
-      target_minutes: z.number().min(3).max(180),
-      central_promise: z.string().min(4).max(500),
+      target_minutes: z.number().min(3).max(180).describe("Target video runtime in minutes; allowed range is 3–180."),
+      central_promise: z.string().min(4).max(500).describe("The specific value or outcome promised to the viewer (4–500 characters)."),
       tone: z.string().min(2).max(100),
     },
     outputSchema: resultSchema,
@@ -76,7 +76,7 @@ export function createBenxMcpServer() {
   server.registerTool("estimate_script_runtime", {
     title: "Estimate script runtime",
     description: "Estimate spoken duration from a script word count and speaking pace.",
-    inputSchema: { script: z.string().min(1).max(30000), pace_wpm: z.number().min(80).max(240).default(145) },
+    inputSchema: { script: z.string().min(1).max(30000).describe("Complete spoken script text to estimate; 1–30,000 characters."), pace_wpm: z.number().min(80).max(240).default(145).describe("Estimated speaking speed in words per minute; allowed range is 80–240 and default is 145.") },
     outputSchema: resultSchema,
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
   }, async ({ script, pace_wpm }) => {
@@ -88,11 +88,11 @@ export function createBenxMcpServer() {
     title: "Build a publishing checklist",
     description: "Create a platform-aware pre-publication checklist. It does not upload content, grant rights, or provide legal certification.",
     inputSchema: {
-      platform: z.enum(["youtube", "youtube_shorts", "instagram_reels", "tiktok", "other"]),
-      has_third_party_assets: z.boolean(),
-      has_sponsorship: z.boolean(),
-      includes_ai_generated_media: z.boolean(),
-      has_claims_about_real_people_or_events: z.boolean(),
+      platform: z.enum(["youtube", "youtube_shorts", "instagram_reels", "tiktok", "other"]).describe("Publishing destination: youtube, youtube_shorts, instagram_reels, tiktok, or other."),
+      has_third_party_assets: z.boolean().describe("Whether the content includes assets created or owned by someone else, such as music, footage, images, or fonts."),
+      has_sponsorship: z.boolean().describe("Whether the content includes a paid sponsorship, brand deal, endorsement, or other material connection."),
+      includes_ai_generated_media: z.boolean().describe("Whether the content contains AI-generated or materially AI-altered audio, images, or video."),
+      has_claims_about_real_people_or_events: z.boolean().describe("Whether the content makes factual claims about identifiable real people or real-world events."),
     },
     outputSchema: resultSchema,
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
@@ -116,12 +116,12 @@ export function createBenxMcpServer() {
     title: "Create a multilingual adaptation brief",
     description: "Prepare localization instructions. It does not itself translate the supplied content.",
     inputSchema: {
-      source_language: z.string().min(2).max(80),
-      target_language: z.string().min(2).max(80),
-      target_region_or_audience: z.string().min(2).max(160),
+      source_language: z.string().min(2).max(80).describe("Language of the original content, preferably a language name or locale (2–80 characters)."),
+      target_language: z.string().min(2).max(80).describe("Language to adapt the content into, preferably a language name or locale (2–80 characters)."),
+      target_region_or_audience: z.string().min(2).max(160).describe("Target country, region, community, or audience whose cultural context should guide adaptation (2–160 characters)."),
       tone: z.string().min(2).max(100),
-      content_type: z.enum(["short_video_script", "long_video_script", "caption", "description", "story"]),
-      preserve_terms: z.array(z.string().max(80)).max(30),
+      content_type: z.enum(["short_video_script", "long_video_script", "caption", "description", "story"]).describe("Content format to localize: short_video_script, long_video_script, caption, description, or story."),
+      preserve_terms: z.array(z.string().max(80)).max(30).describe("Optional list of up to 30 names, product terms, technical phrases, or spellings that must remain unchanged; each item is at most 80 characters."),
     },
     outputSchema: resultSchema,
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
