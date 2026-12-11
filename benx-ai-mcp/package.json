@@ -1,6 +1,6 @@
 {
   "name": "benx-ai-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Independent BENX AI Model Context Protocol server",
   "scripts": {
