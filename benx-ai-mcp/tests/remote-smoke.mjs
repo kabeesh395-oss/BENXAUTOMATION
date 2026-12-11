@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-const url = process.env.BENX_MCP_URL || "https://benx-ai-kabeesh395-7768.vercel.app/api/mcp";
-const client = new Client({ name: "benx-ai-public-smoke-test", version: "1.0.0" });
+const url = process.env.BENX_MCP_URL || "https://benx-ai.vercel.app/api/mcp";
+const client = new Client({ name: "benx-ai-public-smoke-test", version: "1.0.2" });
 const transport = new StreamableHTTPClientTransport(new URL(url));
 
 try {
