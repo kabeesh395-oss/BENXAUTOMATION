@@ -51,7 +51,7 @@ export function createBenxMcpServer() {
       tone: z.string().min(2).max(100).describe("Desired delivery style, such as energetic, educational, conversational, or documentary (2–100 characters)."),
     },
     outputSchema: resultSchema,
-    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false, destructiveHint: false },
   }, async ({ topic, audience, target_minutes, central_promise, tone }) => {
     const minutes = clamp(target_minutes, 3, 180);
     const chapters: [string, number, string][] = [
@@ -78,7 +78,7 @@ export function createBenxMcpServer() {
     description: "Estimate how long supplied narration will take to speak using its word count and a configurable words-per-minute rate. Use it when planning a recording, edit, or target runtime. Returns word count, estimated duration, and a recording window; it does not measure an audio recording or account precisely for pauses and editing.",
     inputSchema: { script: z.string().min(1).max(30000).describe("Complete spoken script text to estimate; 1–30,000 characters."), pace_wpm: z.number().min(80).max(240).default(145).describe("Estimated speaking speed in words per minute; allowed range is 80–240 and default is 145.") },
     outputSchema: resultSchema,
-    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false, destructiveHint: false },
   }, async ({ script, pace_wpm }) => {
     const estimate = estimateRuntime(script, pace_wpm);
     return result(`SCRIPT RUNTIME ESTIMATE\nWord count: ${estimate.words}\nSpeaking pace: ${pace_wpm} words/minute\nEstimated duration: ${estimate.minutes}m ${estimate.remainingSeconds}s\nSuggested recording window: ${Math.ceil(estimate.seconds * 1.12)} seconds including pauses.`, ["Actual runtime varies with pauses, delivery, language, and editing."]);
@@ -95,7 +95,7 @@ export function createBenxMcpServer() {
       has_claims_about_real_people_or_events: z.boolean().describe("Whether the content makes factual claims about identifiable real people or real-world events."),
     },
     outputSchema: resultSchema,
-    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false, destructiveHint: false },
   }, async ({ platform, has_third_party_assets, has_sponsorship, includes_ai_generated_media, has_claims_about_real_people_or_events }) => {
     const items = [
       "Review the final cut, captions, audio levels, crop, and opening frame.",
@@ -124,7 +124,7 @@ export function createBenxMcpServer() {
       preserve_terms: z.array(z.string().max(80)).max(30).describe("Optional list of up to 30 names, product terms, technical phrases, or spellings that must remain unchanged; each item is at most 80 characters."),
     },
     outputSchema: resultSchema,
-    annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false, destructiveHint: false },
   }, async ({ source_language, target_language, target_region_or_audience, tone, content_type, preserve_terms }) => {
     const terms = preserve_terms.length ? preserve_terms.join(", ") : "No fixed terms supplied";
     return result(`LOCALIZATION BRIEF\nContent type: ${content_type}\nSource language: ${source_language}\nTarget language: ${target_language}\nTarget audience/region: ${target_region_or_audience}\nTone: ${tone}\nTerms to preserve: ${terms}\n\nADAPTATION RULES\n- Preserve original intent and factual meaning.\n- Adapt idioms, examples, units, and cultural references.\n- Prefer natural spoken phrasing over literal translation.\n- Keep product names and technical terms consistent.\n- Flag ambiguous claims rather than silently changing meaning.\n- Have a fluent speaker review high-impact content.`, ["This is a localization brief, not a translated output."]);
