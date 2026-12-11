@@ -4,6 +4,8 @@ A standalone, Vercel-deployable Model Context Protocol server and product websit
 
 ## Stack
 
+- Free to use without sign-in; all five tools are stateless and read-only.
+
 - Next.js App Router
 - MCP TypeScript SDK, Streamable HTTP transport
 - Stateless read-only tools
@@ -28,13 +30,15 @@ npm run dev
 
 MCP endpoint: `POST https://benx-ai.vercel.app/api/mcp`
 
+Listing icon: `https://benx-ai.vercel.app/benx-ai-icon.png` (512×512 PNG).
+
 ## Deploy
 
 Import this repository into Vercel and set the project Root Directory to `benx-ai-mcp`. Framework: Next.js. No secrets are required for the current stateless tools. After deployment, set `NEXT_PUBLIC_SITE_URL` to the exact production origin and redeploy.
 
 ## Registry
 
-The committed `server.json` contains the registry identity and production MCP URL. BENX AI v1.0.2 is already published as `io.github.kabeesh395-oss/benx-ai`. For a later release, increment the `server.json` version, create a matching `benx-ai-vX.Y.Z` tag, or run the **Publish BENX AI to MCP Registry** workflow manually. It uses GitHub OIDC (`id-token: write`), so no personal access token is stored.
+The committed `server.json` contains the registry identity and production MCP URL. BENX AI v1.0.3 is already published as `io.github.kabeesh395-oss/benx-ai`. For a later release, increment the `server.json` version, create a matching `benx-ai-vX.Y.Z` tag, or run the **Publish BENX AI to MCP Registry** workflow manually. It uses GitHub OIDC (`id-token: write`), so no personal access token is stored.
 
 
 ## Connect other AI clients
@@ -52,7 +56,7 @@ The OpenAI public Plugins Directory uses the OpenAI Platform submission portal a
 - The account owner must complete developer identity verification, enter the public MCP URL in a **With MCP** submission, configure the exact domain challenge token, scan the tools, import the JSON, submit for review, and publish after approval.
 - Official guide: https://developers.openai.com/plugins/deploy/submission
 
-BENX AI v1.0.2 is already published in the Official MCP Registry as `io.github.kabeesh395-oss/benx-ai`. That registry listing is separate from OpenAI's public directory.
+BENX AI v1.0.3 is already published in the Official MCP Registry as `io.github.kabeesh395-oss/benx-ai`. That registry listing is separate from OpenAI's public directory.
 
 ## Current limitations
 
