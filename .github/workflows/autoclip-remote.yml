@@ -1,4 +1,4 @@
-name: AutoClip Remote Preview and Publisher
+name: AutoClip Remote Preview
 
 on:
   schedule:
@@ -26,11 +26,6 @@ on:
         default: "5"
         type: choice
         options: ["1", "2", "3", "4", "5"]
-      publish_public:
-        description: Request the separate publishing job (still waits for environment approval)
-        required: true
-        default: false
-        type: boolean
       confirm_rights:
         description: Confirm that you own or are licensed to repurpose this source
         required: true
@@ -46,6 +41,7 @@ concurrency:
 
 jobs:
   preview:
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.confirm_rights == true) || (github.event_name == 'schedule' && vars.AUTOCLIP_RIGHTS_CONFIRMED_URL != '' && vars.AUTOCLIP_RIGHTS_CONFIRMED_URL == vars.AUTOCLIP_DAILY_VIDEO_URL) }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -107,7 +103,8 @@ jobs:
           retention-days: 7
 
   publish:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_public == true && inputs.confirm_rights == true }}
+    # No credential-bearing job until an explicit safety review changes this lock.
+    if: ${{ false }}
     needs: preview
     runs-on: ubuntu-latest
     environment: youtube-publishing

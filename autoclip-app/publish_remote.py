@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-from autoclip_app.youtube import upload_public_video, youtube_status
+from autoclip_app.youtube import require_publication_enabled, upload_public_video, youtube_status
 
 
 def require_approval(confirm_public_upload: bool, confirm_rights: bool) -> None:
@@ -33,6 +33,7 @@ def publish_preview(job_dir: Path, confirm_public_upload: bool, confirm_rights: 
     if manifest.get("status") != "preview_ready" or not isinstance(clips, list) or not clips:
         raise ValueError("Preview manifest is invalid or contains no clips.")
 
+    require_publication_enabled()
     root = Path(__file__).resolve().parent
     _write_secret("YOUTUBE_CLIENT_SECRETS_JSON", root / "client_secrets.json")
     _write_secret("YOUTUBE_TOKEN_JSON", root / "data" / "youtube_token.json")

@@ -30,3 +30,18 @@ def test_publication_requires_both_approvals(public_approval: bool, rights_confi
 def test_publication_refuses_to_run_without_preview_even_with_approval(tmp_path: Path):
     with pytest.raises(FileNotFoundError, match="Preview manifest"):
         publish_preview(tmp_path, True, True)
+
+
+def test_approved_preview_is_blocked_before_credentials(tmp_path: Path, monkeypatch):
+    write_preview_manifest(tmp_path, "https://example.com/owned", [{"video_url": "clip.mp4"}])
+    monkeypatch.setattr("publish_remote._write_secret", lambda *_: pytest.fail("credential access"))
+    with pytest.raises(PermissionError, match="disabled"):
+        publish_preview(tmp_path, True, True)
+
+
+def test_direct_transport_stays_locked(tmp_path: Path, monkeypatch):
+    from autoclip_app import youtube
+
+    monkeypatch.setattr(youtube, "youtube_status", lambda: pytest.fail("OAuth access"))
+    with pytest.raises(PermissionError, match="disabled"):
+        youtube.upload_public_video(tmp_path / "clip.mp4", "title", "description")
