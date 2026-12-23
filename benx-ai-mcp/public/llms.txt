@@ -13,17 +13,17 @@
 ## Public MCP Registry listing
 
 - Registry name: `io.github.kabeesh395-oss/benx-ai`
-- Published version: `1.0.1`
+- Published version: `1.0.3`
 - Directory: https://registry.modelcontextprotocol.io/
-- Public server manifest: https://benx-ai-kabeesh395-7768.vercel.app/server.json
+- Public server manifest: https://benx-ai.vercel.app/server.json
 
 ## MCP endpoint
 
-Production MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp. The latest source changes require a new deployment before this endpoint reflects the current release.
+Production MCP endpoint: https://benx-ai.vercel.app/api/mcp.
 
 ## Client setup
 
-- Connection instructions: https://benx-ai-kabeesh395-7768.vercel.app/connect
+- Connection instructions: https://benx-ai.vercel.app/connect
 - The public Streamable HTTP MCP endpoint is compatible with clients that support remote MCP servers.
 
 ## Limitations
