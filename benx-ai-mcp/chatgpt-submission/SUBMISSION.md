@@ -1,55 +1,55 @@
-# BENX AI — OpenAI public directory submission
+# BENX AI — ChatGPT public directory submission
 
-This repository now contains a portable Agent Plugins package at `benx-ai-plugin/`. OpenAI's current public directory flow requires a plugin ZIP upload; the earlier form-prefill-only JSON approach is not the current submission package.
-
-## Package
-
-- ZIP workflow: `.github/workflows/build-openai-plugin-package.yml`
-- Manifest: `benx-ai-plugin/plugin.json`
-- Remote MCP configuration: `benx-ai-plugin/mcp.json`
-- Onboarding skill: `benx-ai-plugin/skills/get-started/SKILL.md`
-- Icons: `benx-ai-plugin/assets/`
-- Package identity: `benx-ai`, version `1.0.2`
-
-The ZIP contains exactly one plugin root and declares one public Streamable HTTP MCP server with no sign-in. It includes five positive and three negative MCP review cases. The package workflow validates these fields and uploads a distributable ZIP artifact.
+This is a **form-prefill and review-materials folder**, not an installable plugin ZIP. The ChatGPT public Plugins Directory uses the OpenAI Platform submission portal and a live MCP endpoint.
 
 ## Submission details
 
 - Product: BENX AI
-- Website: https://benx-ai.vercel.app
-- MCP endpoint: https://benx-ai.vercel.app/api/mcp
-- Support: https://benx-ai.vercel.app/support
-- Privacy: https://benx-ai.vercel.app/privacy
-- Terms: https://benx-ai.vercel.app/terms
+- Website: https://benx-ai-kabeesh395-7768.vercel.app
+- MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp
+- Support: https://benx-ai-kabeesh395-7768.vercel.app/support
+- Privacy: https://benx-ai-kabeesh395-7768.vercel.app/privacy
+- Terms: https://benx-ai-kabeesh395-7768.vercel.app/terms
 - Authentication: No sign-in
-- MCP transport: Streamable HTTP
-- Separate MCP Registry identity: `io.github.kabeesh395-oss/benx-ai`
+- MCP type: Universal remote MCP server
+- Registry identity: `io.github.kabeesh395-oss/benx-ai` (MCP Registry, separate directory)
 
-## Publisher steps still requiring account-owner action
+## Steps the publisher must complete
 
-1. Open the OpenAI Platform Plugins submission portal and select the verified developer identity / organization.
-2. Complete individual or business identity verification. The public developer identity must match the verified identity.
-3. Confirm the account has Apps Management write permission (`api.apps.write`).
-4. Download the ZIP artifact produced by the **Build BENX AI OpenAI Plugin ZIP** workflow and upload it using **Upload new or existing plugin**.
-5. Review the imported listing metadata, MCP URL, no-sign-in setting, icon, and five positive / three negative review cases.
-6. Complete the domain challenge issued by the portal. Set the exact token as the Vercel production environment variable `OPENAI_APPS_CHALLENGE_TOKEN`, deploy the challenge route, then complete verification. The route returns only the token as plain text.
-7. Connect the MCP server and select **Scan Tools**. Confirm all five tools, schemas, output schemas, and annotations match the live endpoint.
-8. Add an accessible video walkthrough URL in Review details. No recording URL is included in the repository because no real demo recording has been created.
-9. Run the positive and negative test cases against the connected app, resolve blocking findings, complete policy attestations, and submit for review.
-10. After approval, choose **Publish plugin**. Approval alone does not make the listing public.
+1. Sign in to the OpenAI Platform and select the organization that will own the listing.
+2. Complete individual developer identity verification if publishing under a personal name, or business verification if publishing under a company identity. The identity must match the public listing.
+3. Confirm the organization role has Apps Management write permission.
+4. Open the plugin submission portal, choose **Create plugin**, then **With MCP**.
+5. Fill the listing fields using the values above. Upload `assets/logo.svg` as the logo if the portal accepts SVG; otherwise export it to a supported raster format.
+6. In the MCP tab, choose **Universal**, enter the endpoint URL above, choose **No sign-in**, and define a narrow CSP only if a custom UI is later added. BENX AI currently has no custom UI or external browser fetches.
+7. When the portal issues a domain challenge, set the exact token as the Vercel production environment variable `OPENAI_APPS_CHALLENGE_TOKEN`. The route `/.well-known/openai-apps-challenge` returns only that token as plain text. Deploy the latest source before completing verification.
+8. Select **Scan Tools**. Confirm that all five tool names, schemas, output schemas, and read-only annotations match the live endpoint.
+9. Import `chatgpt-app-submission.json` in the submission form to prefill app info, tool justifications, and the five positive / three negative test cases. Review every value and choose availability regions.
+10. Add the starter prompts, release notes, and policy attestations. Submit for review. After OpenAI approves the plugin, the publisher must choose **Publish** before it appears in the public directory.
 
-Do not put credentials, API keys, challenge tokens, or reviewer account passwords in the repository or ZIP. Do not invent the challenge token or demo recording URL.
+## Included files
 
-## Deployment verification
+- `chatgpt-app-submission.json`: exact submission prefill format; five positive and three negative cases.
+- `assets/logo.svg`: 512×512 logo.
+- `assets/icon.svg`: 128×128 icon.
+- This guide: publisher steps and current blockers.
 
-Use the production host above for the package and the portal. A reachable MCP endpoint confirms transport availability, not domain verification, directory review, or publication. For an existing draft, inspect its MCP configuration and use the portal’s reconnect or update flow as applicable instead of creating a duplicate listing.
+## Review findings from source inspection
 
-## Current capability boundary
+- All five MCP tools declare `readOnlyHint: true`, `openWorldHint: false`, and `destructiveHint: false` explicitly.
+- All five tools declare an output schema.
+- No tool input asks for passwords, API keys, government IDs, payment data, or other sensitive identifiers.
+- Tool names and descriptions match their implementation: planning outputs only.
+- The tools do not access third-party systems, write external state, or persist user content.
+- No custom UI is shipped, so no widget CSP domains are currently needed.
 
-BENX AI's five tools are stateless planning utilities. They do not render video, connect social accounts, upload or publish content, save drafts, execute translations, or independently verify facts or media rights.
+## Current release blockers
 
-## Official documentation
+- Vercel returned a 402 daily deployment API quota error with a 24-hour retry window. The current public endpoint is live and passed the MCP smoke test, but the latest source (including the domain-challenge route and the public `/connect` page) still needs a fresh deployment.
+- The OpenAI domain challenge token does not exist until the portal issues it; do not invent one.
+- Developer identity verification and final portal submission require the account owner.
+- OpenAI review and approval are separate from MCP Registry publication.
 
-- https://developers.openai.com/plugins/deploy/submission
-- https://developers.openai.com/plugins/build/plugins
-- https://developers.openai.com/plugins/plugin-guidelines
+## Official guide
+
+https://developers.openai.com/plugins/deploy/submission

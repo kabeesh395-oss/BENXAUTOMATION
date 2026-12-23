@@ -4,6 +4,7 @@
 
 [![CI — Tests](https://github.com/kabeesh395-oss/BENXAUTOMATION/actions/workflows/ci.yml/badge.svg)](https://github.com/kabeesh395-oss/BENXAUTOMATION/actions/workflows/ci.yml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![mcptry](https://mcptry.com/badge/io.github.kabeesh395-oss/benx-ai)](https://mcptry.com/servers/io.github.kabeesh395-oss/benx-ai)
 
 ---
 
@@ -11,9 +12,9 @@
 
 BENX AI is a separate, public-facing creator toolkit in `benx-ai-mcp/`. It is an independent Streamable HTTP MCP server and does not depend on Floot.
 
-- Website: https://benx-ai-kabeesh395-7768.vercel.app
-- MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp
-- Official MCP Registry: `io.github.kabeesh395-oss/benx-ai@1.0.1`
+- Website: https://benx-ai.vercel.app
+- MCP endpoint: https://benx-ai.vercel.app/api/mcp
+- Official MCP Registry: `io.github.kabeesh395-oss/benx-ai@1.0.3`
 - Setup guide: [Connect BENX AI to Claude, VS Code/Copilot, ChatGPT, and MCP clients](benx-ai-mcp/docs/CLIENT-CONNECTIONS.md)
 - OpenAI submission materials: [ChatGPT public directory submission](benx-ai-mcp/chatgpt-submission/SUBMISSION.md)
 
