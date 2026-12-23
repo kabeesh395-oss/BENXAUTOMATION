@@ -26,10 +26,10 @@ The Vercel project Root Directory must be set to benx-ai-mcp. Framework: Next.js
 
 ## MCP endpoint
 
-- Production: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp
+- Production: https://benx-ai.vercel.app/api/mcp
 - Transport: Streamable HTTP
 - Authentication: none
-- Official MCP Registry identity: io.github.kabeesh395-oss/benx-ai, version 1.0.1
+- Official MCP Registry identity: io.github.kabeesh395-oss/benx-ai
 
 ## Client setup
 

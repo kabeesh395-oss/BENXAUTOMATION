@@ -3,7 +3,7 @@
   "mcpServers": {
     "benx-ai": {
       "type": "streamable-http",
-      "url": "https://benx-ai-kabeesh395-7768.vercel.app/api/mcp",
+      "url": "https://benx-ai.vercel.app/api/mcp",
       "extensions": {
         "com.openai": {
           "auth": {

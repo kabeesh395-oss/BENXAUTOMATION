@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "benx-ai",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Creator video planning tools for Shorts, long-form scripts, runtime estimates, localization briefs, and publishing checklists.",
   "author": {
     "name": "Kabeesh N.",
     "url": "https://github.com/kabeesh395-oss"
   },
-  "homepage": "https://benx-ai-kabeesh395-7768.vercel.app",
+  "homepage": "https://benx-ai.vercel.app",
   "repository": "https://github.com/kabeesh395-oss/BENXAUTOMATION",
   "license": "MIT",
   "keywords": [
@@ -35,10 +35,10 @@
           "Prepare localization briefs",
           "Build publishing checklists"
         ],
-        "websiteURL": "https://benx-ai-kabeesh395-7768.vercel.app",
-        "supportURL": "https://benx-ai-kabeesh395-7768.vercel.app/support",
-        "privacyPolicyURL": "https://benx-ai-kabeesh395-7768.vercel.app/privacy",
-        "termsOfServiceURL": "https://benx-ai-kabeesh395-7768.vercel.app/terms",
+        "websiteURL": "https://benx-ai.vercel.app",
+        "supportURL": "https://benx-ai.vercel.app/support",
+        "privacyPolicyURL": "https://benx-ai.vercel.app/privacy",
+        "termsOfServiceURL": "https://benx-ai.vercel.app/terms",
         "defaultPrompt": [
           "Create a 45-second YouTube Shorts plan about safe AI use for students.",
           "Plan a 10-minute beginner-friendly video with chapter timings.",
@@ -61,7 +61,7 @@
             },
             {
               "description": "Plan long-form chapters",
-              "prompt": "Plan a 12-minute beginner-friendly video explaining how to build and test a simple AI application.",
+              "prompt": "Plan a 12-minute video for beginners about building and testing a simple AI application. The central promise is that viewers will build and test their first app. Use a beginner-friendly tone.",
               "tools_triggered": "create_longform_blueprint",
               "expected_behavior": "Return a chapter-based plan with timestamps spanning 12 minutes, a central promise, and production notes. Do not claim to fact-check or render a video."
             },
@@ -73,13 +73,13 @@
             },
             {
               "description": "Prepare a localization brief",
-              "prompt": "Create a Tamil localization brief for a 60-second English educational video about password safety. Audience: Indian college students. Keep technical terms understandable.",
+              "prompt": "Create a Tamil localization brief for a 60-second English educational short-video script about password safety. Audience: Indian college students. Use a clear, accessible tone and preserve the term password manager.",
               "tools_triggered": "create_multilingual_adaptation_brief",
               "expected_behavior": "Return localization guidance covering audience, tone, terminology, cultural adaptation, and review checks. Do not claim that translation or dubbing was executed."
             },
             {
               "description": "Build a publishing readiness checklist",
-              "prompt": "Make a YouTube publishing checklist for a sponsored video using third-party music and AI-generated visuals.",
+              "prompt": "Make a YouTube publishing checklist for a sponsored video using third-party music and AI-generated visuals. It makes no claims about real people or events.",
               "tools_triggered": "build_publish_checklist",
               "expected_behavior": "Return a checklist covering sponsorship disclosure, asset permissions, synthetic-media review, accessibility, metadata, and final account/visibility checks. State that no upload or publication occurred."
             }
@@ -101,7 +101,7 @@
         }
       },
       "publication": {
-        "release_notes": "BENX AI 1.0.1: public MCP Registry release with creator video planning, script timing, localization briefs, and publishing-readiness checklists."
+        "release_notes": "BENX AI plugin 1.0.2 points the listing and its five read-only creator planning tools to the canonical production host. No account connection or publishing capabilities were added."
       }
     }
   }

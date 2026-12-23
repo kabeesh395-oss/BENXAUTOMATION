@@ -9,18 +9,18 @@ This repository now contains a portable Agent Plugins package at `benx-ai-plugin
 - Remote MCP configuration: `benx-ai-plugin/mcp.json`
 - Onboarding skill: `benx-ai-plugin/skills/get-started/SKILL.md`
 - Icons: `benx-ai-plugin/assets/`
-- Package identity: `benx-ai`, version `1.0.1`
+- Package identity: `benx-ai`, version `1.0.2`
 
 The ZIP contains exactly one plugin root and declares one public Streamable HTTP MCP server with no sign-in. It includes five positive and three negative MCP review cases. The package workflow validates these fields and uploads a distributable ZIP artifact.
 
 ## Submission details
 
 - Product: BENX AI
-- Website: https://benx-ai-kabeesh395-7768.vercel.app
-- MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp
-- Support: https://benx-ai-kabeesh395-7768.vercel.app/support
-- Privacy: https://benx-ai-kabeesh395-7768.vercel.app/privacy
-- Terms: https://benx-ai-kabeesh395-7768.vercel.app/terms
+- Website: https://benx-ai.vercel.app
+- MCP endpoint: https://benx-ai.vercel.app/api/mcp
+- Support: https://benx-ai.vercel.app/support
+- Privacy: https://benx-ai.vercel.app/privacy
+- Terms: https://benx-ai.vercel.app/terms
 - Authentication: No sign-in
 - MCP transport: Streamable HTTP
 - Separate MCP Registry identity: `io.github.kabeesh395-oss/benx-ai`
@@ -40,11 +40,9 @@ The ZIP contains exactly one plugin root and declares one public Streamable HTTP
 
 Do not put credentials, API keys, challenge tokens, or reviewer account passwords in the repository or ZIP. Do not invent the challenge token or demo recording URL.
 
-## Deployment status
+## Deployment verification
 
-The Vercel project is currently not linked to a Git repository. The last inspected production deployment is in ERROR on an older feature-branch commit; the latest main commit is newer and the production source still needs redeployment. A previous deployment request returned a 402 daily API quota error with a 24-hour retry window. Do not retry until that window expires.
-
-The production MCP endpoint was previously live and passed a remote smoke test. Recheck it after deploying the latest source.
+Use the production host above for the package and the portal. A reachable MCP endpoint confirms transport availability, not domain verification, directory review, or publication. For an existing draft, inspect its MCP configuration and use the portal’s reconnect or update flow as applicable instead of creating a duplicate listing.
 
 ## Current capability boundary
 

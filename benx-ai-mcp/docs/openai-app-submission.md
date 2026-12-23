@@ -3,11 +3,11 @@
 ## Product details
 
 - Product: BENX AI
-- Website: https://benx-ai-kabeesh395-7768.vercel.app
-- MCP endpoint: https://benx-ai-kabeesh395-7768.vercel.app/api/mcp
-- Support: https://benx-ai-kabeesh395-7768.vercel.app/support
-- Privacy: https://benx-ai-kabeesh395-7768.vercel.app/privacy
-- Terms: https://benx-ai-kabeesh395-7768.vercel.app/terms
+- Website: https://benx-ai.vercel.app
+- MCP endpoint: https://benx-ai.vercel.app/api/mcp
+- Support: https://benx-ai.vercel.app/support
+- Privacy: https://benx-ai.vercel.app/privacy
+- Terms: https://benx-ai.vercel.app/terms
 - Official MCP Registry identity: `io.github.kabeesh395-oss/benx-ai`
 
 ## OpenAI Plugins Directory — current package flow
@@ -28,12 +28,12 @@
 - Identity verification and final submission require the account owner.
 - The portal must issue the domain challenge token; never invent it or commit it.
 - A real reviewer-accessible demo recording must be created and added in the portal.
-- Vercel deployment quota previously returned HTTP 402 with a 24-hour retry window. The current production deployment is in ERROR on an older branch commit; deploy latest main after the quota window expires.
+- Use the canonical production host above. A working endpoint does not establish that the domain challenge or directory review passed.
 - Review and approval are separate from official MCP Registry publication.
 
 ## MCP Registry
 
-The official MCP Registry publication is separate from OpenAI's public directory listing. BENX AI is published as `io.github.kabeesh395-oss/benx-ai` version 1.0.1.
+The official MCP Registry publication is separate from OpenAI's public directory listing. BENX AI is published as `io.github.kabeesh395-oss/benx-ai`.
 
 ## Capability boundary
 

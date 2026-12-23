@@ -35,7 +35,9 @@ jobs:
           ];
           if (manifest.name !== 'benx-ai') throw new Error('Unexpected plugin name');
           if (!server || server.type !== 'streamable-http') throw new Error('Missing Streamable HTTP MCP server');
-          if (server.url !== 'https://benx-ai-kabeesh395-7768.vercel.app/api/mcp') throw new Error('Unexpected MCP URL');
+          const canonicalOrigin = 'https://benx-ai.vercel.app';
+          if (server.url !== canonicalOrigin + '/api/mcp') throw new Error('Unexpected MCP URL');
+          if (manifest.homepage !== canonicalOrigin) throw new Error('Unexpected plugin homepage');
           if (server.extensions?.['com.openai']?.auth?.type !== 'none') throw new Error('MCP auth must be none');
           if (positive.length !== 5 || negative.length !== 3) throw new Error('Expected exactly 5 positive and 3 negative review cases');
           for (const item of positive) {
@@ -50,19 +52,23 @@ jobs:
           for (const key of ['websiteURL','supportURL','privacyPolicyURL','termsOfServiceURL','logo','composerIcon']) {
             const value = openai.interface?.[key];
             if (!value) throw new Error('Missing listing field: ' + key);
-            if (key.endsWith('URL') && !value.startsWith('https://')) throw new Error('Listing URL must use HTTPS: ' + key);
+            if (key.endsWith('URL') && new URL(value).origin !== canonicalOrigin) throw new Error('Listing URL must use the canonical HTTPS origin: ' + key);
             if (['logo','composerIcon'].includes(key) && !fs.existsSync(path.join(root, value.replace(/^\.\//,'')))) throw new Error('Missing icon file: ' + value);
           }
           console.log('Plugin package metadata and references validated.');
           NODE
       - name: Build distributable ZIP
+        id: zip
         run: |
+          version=$(node -p 'require("./benx-ai-plugin/plugin.json").version')
+          name="BENX-AI-OpenAI-Plugin-$version"
           mkdir -p dist
-          cd benx-ai-plugin
-          zip -r ../dist/BENX-AI-OpenAI-Plugin-1.0.1.zip .
+          (cd benx-ai-plugin && zip -r "../dist/$name.zip" .)
+          unzip -t "dist/$name.zip"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: BENX-AI-OpenAI-Plugin-1.0.1
-          path: dist/BENX-AI-OpenAI-Plugin-1.0.1.zip
+          name: ${{ steps.zip.outputs.name }}
+          path: dist/${{ steps.zip.outputs.name }}.zip
           if-no-files-found: error
           retention-days: 30
