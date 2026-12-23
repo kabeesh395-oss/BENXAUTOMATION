@@ -2,13 +2,13 @@
 
 BENX AI is a public, stateless MCP server. The endpoint uses Streamable HTTP and does not require sign-in:
 
-`https://benx-ai-kabeesh395-7768.vercel.app/api/mcp`
+`https://benx-ai.vercel.app/api/mcp`
 
 It exposes five planning tools: Shorts blueprints, long-form blueprints, script runtime estimates, multilingual adaptation briefs, and publishing checklists. It does not render, translate, upload, or publish videos.
 
 ## Official MCP Registry
 
-BENX AI is published as `io.github.kabeesh395-oss/benx-ai` version `1.0.1`. Search for that exact name at https://registry.modelcontextprotocol.io/.
+BENX AI is published as `io.github.kabeesh395-oss/benx-ai` version `1.0.3`. Search for that exact name at https://registry.modelcontextprotocol.io/.
 
 ## GitHub MCP Registry / VS Code and Copilot directory
 
@@ -42,7 +42,7 @@ Equivalent editor-managed configuration:
   "servers": {
     "benx-ai": {
       "type": "http",
-      "url": "https://benx-ai-kabeesh395-7768.vercel.app/api/mcp"
+      "url": "https://benx-ai.vercel.app/api/mcp"
     }
   }
 }
