@@ -58,6 +58,10 @@ The OpenAI public Plugins Directory uses the OpenAI Platform submission portal a
 
 BENX AI v1.0.3 is already published in the Official MCP Registry as `io.github.kabeesh395-oss/benx-ai`. That registry listing is separate from OpenAI's public directory.
 
+## Portable Agent Plugins package
+
+The separate [`benx-ai-plugin/`](../benx-ai-plugin/) bundle is built and validated by [Build BENX AI OpenAI Plugin ZIP](../.github/workflows/build-openai-plugin-package.yml). Use the artifact where a client or workflow accepts portable Agent Plugins. The ZIP does not replace the live MCP submission steps above or establish domain verification, directory approval, or publication.
+
 ## Current limitations
 
 The service provides planning outputs only. It does not render, upload, publish, persist drafts, connect social accounts, translate content, or independently verify factual claims or media rights.
