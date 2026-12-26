@@ -22,16 +22,16 @@ input[type=file]{padding:11px}.row{display:grid;grid-template-columns:1fr 1fr;ga
 
 <section class="panel">
 <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><strong>YouTube channel</strong><div class="hint" id="youtubeStatus">Checking connection…</div></div><button type="button" id="connectYoutube">Connect YouTube</button></div>
-<div class="hint">Google OAuth credentials and token stay on this computer. Automatic publishing is PUBLIC.</div>
+<div class="hint">Google OAuth credentials and token stay on this computer. Public publishing is disabled.</div>
 </section>
 
 <section class="panel">
-<strong>Daily publisher</strong>
-<p class="hint">Add one source link for a future date and time. AutoClip downloads it, creates up to five captioned Shorts, generates a title, description and tags, then publishes them publicly. This computer and AutoClip must remain running.</p>
+<strong>Daily previews</strong>
+<p class="hint">Add one source link for a future date and time. AutoClip downloads it, creates up to five captioned Shorts, generates a title, description and tags, and saves local previews for review. This computer and AutoClip must remain running.</p>
 <form id="scheduleForm">
 <label>YouTube source link for that day</label><input name="url" type="url" placeholder="https://www.youtube.com/watch?v=..." required>
-<div class="row"><div><label>Publish date</label><input type="date" name="date" required></div><div><label>Start time (India local time)</label><input type="time" name="time" value="18:00" required></div></div>
-<div class="actions"><button class="primary" type="submit">Schedule 5 public Shorts</button></div>
+<div class="row"><div><label>Preview date</label><input type="date" name="date" required></div><div><label>Start time (India local time)</label><input type="time" name="time" value="18:00" required></div></div>
+<div class="actions"><button class="primary" type="submit">Schedule previews</button></div>
 </form><div id="scheduleStatus" class="hint"></div><div id="scheduleQueue"></div>
 </section>
 
@@ -49,10 +49,10 @@ input[type=file]{padding:11px}.row{display:grid;grid-template-columns:1fr 1fr;ga
 <section class="panel">
 <div class="tabs"><button class="tab active" data-mode="upload">Upload video</button><button class="tab" data-mode="url">Video / livestream URL</button></div>
 <form id="uploadForm"><label>Select a video</label><input type="file" name="file" accept="video/*" required><div class="hint">MP4, MKV, MOV, WebM or AVI</div><div class="row"><div><label>Language</label><select name="language"><option value="">Auto detect</option><option value="en">English</option><option value="ta">Tamil</option><option value="hi">Hindi</option></select></div><div><label>Whisper model</label><select name="model"><option>small</option><option>base</option><option>tiny</option><option>medium</option></select></div></div><label>Number of clips</label><select name="count"><option>3</option><option selected>5</option><option>8</option><option>10</option></select><div class="actions"><button class="primary" type="submit">Generate clips</button></div></form>
-<form id="urlForm" class="hidden"><label>Video or stream URL</label><input name="url" type="url" placeholder="https://..." required><div class="row"><div><label>Source type</label><select name="mode"><option value="vod">Recorded video / VOD</option><option value="live">Active livestream (record, then clip)</option></select></div><div><label>Language</label><select name="language"><option value="">Auto detect</option><option value="en">English</option><option value="ta">Tamil</option><option value="hi">Hindi</option></select></div></div><div class="row"><div><label>Whisper model</label><select name="model"><option>small</option><option>base</option><option>tiny</option><option>medium</option></select></div><div><label>Number of clips</label><select name="count"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></div></div><div class="hint">Livestream mode records from the source and starts clipping after the stream ends. It is not live instant clipping.</div><label style="display:flex;align-items:center;gap:9px"><input type="checkbox" name="publish_public" value="true" checked style="width:auto"> Automatically upload generated clips as PUBLIC YouTube Shorts</label><div class="actions"><button class="primary" type="submit">Start processing</button></div></form>
+<form id="urlForm" class="hidden"><label>Video or stream URL</label><input name="url" type="url" placeholder="https://..." required><div class="row"><div><label>Source type</label><select name="mode"><option value="vod">Recorded video / VOD</option><option value="live">Active livestream (record, then clip)</option></select></div><div><label>Language</label><select name="language"><option value="">Auto detect</option><option value="en">English</option><option value="ta">Tamil</option><option value="hi">Hindi</option></select></div></div><div class="row"><div><label>Whisper model</label><select name="model"><option>small</option><option>base</option><option>tiny</option><option>medium</option></select></div><div><label>Number of clips</label><select name="count"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></div></div><div class="hint">Livestream mode records from the source and starts clipping after the stream ends. It is not live instant clipping.</div><p class="hint">Local preview only. Publishing is disabled.</p><div class="actions"><button class="primary" type="submit">Start processing</button></div></form>
 <div id="status" aria-live="polite"></div><div id="results"></div>
 </section>
-<p class="foot">Requires FFmpeg, Ollama (qwen2.5:3b), Faster-Whisper and Google YouTube OAuth setup. Video stays on this computer. Only process content you own or have permission to use. Public uploads go live without a review step.</p>
+<p class="foot">Requires FFmpeg, Ollama (qwen2.5:3b), Faster-Whisper. Video stays on this computer. Only process content you own or have permission to use. Review each preview before sharing.</p>
 </main>
 <script>
 const liveForm=document.querySelector("#liveForm"),liveStatus=document.querySelector("#liveStatus"),liveResults=document.querySelector("#liveResults"),stopLive=document.querySelector("#stopLive");let activeLiveId=null,liveTimer=null;

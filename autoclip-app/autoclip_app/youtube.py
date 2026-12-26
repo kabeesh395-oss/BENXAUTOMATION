@@ -36,8 +36,8 @@ def youtube_status() -> dict[str, Any]:
         if credentials.valid:
             return {"connected": True, "configured": True, "message": "YouTube channel connected."}
         return {"connected": False, "configured": True, "message": "YouTube authorization expired. Reconnect."}
-    except Exception as exc:
-        return {"connected": False, "configured": True, "message": f"Could not read YouTube token: {exc}"}
+    except Exception:
+        return {"connected": False, "configured": True, "message": "YouTube credentials need to be reconnected."}
 
 
 def connect_youtube() -> dict[str, Any]:
@@ -57,6 +57,11 @@ def connect_youtube() -> dict[str, Any]:
     return youtube_status()
 
 
+def require_publication_enabled() -> None:
+    """Fail closed until rights, review, OAuth and end-to-end checks are approved."""
+    raise PermissionError("Public publishing is disabled. Inspect the local preview instead.")
+
+
 def upload_public_video(
     video_path: Path,
     title: str,
@@ -64,6 +69,7 @@ def upload_public_video(
     tags: list[str] | None = None,
     category_id: str = "22",
 ) -> dict[str, str]:
+    require_publication_enabled()
     status = youtube_status()
     if not status["connected"]:
         raise RuntimeError(status["message"])

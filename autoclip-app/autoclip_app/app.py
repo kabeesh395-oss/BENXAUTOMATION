@@ -160,8 +160,8 @@ def _download_url(job_id: str, url: str, mode: str) -> Path:
 async def upload_video(background: BackgroundTasks, file: UploadFile = File(...),
                        language: str = Form(""), model: str = Form("small"),
                        count: int = Form(5), publish_public: bool = Form(False)):
-    if publish_public and not youtube_status()["connected"]:
-        raise HTTPException(400, "Connect YouTube first before enabling public upload.")
+    if publish_public:
+        raise HTTPException(403, "Public publishing is disabled. Request a preview instead.")
     suffix = Path(file.filename or "video.mp4").suffix.lower()
     if suffix not in {".mp4", ".mkv", ".mov", ".webm", ".avi", ".m4v"}:
         raise HTTPException(400, "Unsupported video format.")
@@ -185,8 +185,8 @@ def create_url_job(background: BackgroundTasks, url: str = Form(...),
         raise HTTPException(400, "Enter a valid http(s) video URL.")
     if mode not in {"vod", "live"}:
         raise HTTPException(400, "Mode must be vod or live.")
-    if publish_public and not youtube_status()["connected"]:
-        raise HTTPException(400, "Connect YouTube first. Public upload is enabled for this job.")
+    if publish_public:
+        raise HTTPException(403, "Public publishing is disabled. Request a preview instead.")
     job_id = uuid.uuid4().hex[:12]
     jobs[job_id] = {"id": job_id, "status": "downloading",
                     "message": "Downloading source", "source": url, "clips": []}
@@ -212,8 +212,6 @@ def create_url_job(background: BackgroundTasks, url: str = Form(...),
 def add_scheduled_source(url: str = Form(...), run_at: str = Form(...),
                          language: str = Form(""), model: str = Form("small"),
                          count: int = Form(5)):
-    if not youtube_status()["connected"]:
-        raise HTTPException(400, "Connect YouTube before scheduling automatic public uploads.")
     if not url.startswith(("https://", "http://")):
         raise HTTPException(400, "Enter a valid http(s) video URL.")
     try:
@@ -226,6 +224,8 @@ def add_scheduled_source(url: str = Form(...), run_at: str = Form(...),
     if scheduled <= _now_ist():
         raise HTTPException(400, "Choose a future date and time.")
     with _db() as conn:
+        # Serialize the duplicate check and insert across processes.
+        conn.execute("BEGIN IMMEDIATE")
         day = scheduled.date().isoformat()
         existing = conn.execute(
             "SELECT id FROM scheduled_sources WHERE substr(run_at,1,10)=? "
@@ -240,7 +240,7 @@ def add_scheduled_source(url: str = Form(...), run_at: str = Form(...),
         )
         item_id = cursor.lastrowid
     return {"id": item_id, "status": "queued", "run_at": scheduled.isoformat(),
-            "message": "One source queued. AutoClip will create and publish up to five public Shorts."}
+            "message": "One source queued. Up to five local previews will be generated for review."}
 
 
 @app.get("/api/schedule")
@@ -261,9 +261,13 @@ def _scheduled_worker():
                     "ORDER BY run_at LIMIT 1", (_now_ist().isoformat(),)
                 ).fetchone()
                 if row:
-                    conn.execute("UPDATE scheduled_sources SET status='running' WHERE id=? AND status='queued'",
-                                 (row["id"],))
+                    claimed = conn.execute(
+                        "UPDATE scheduled_sources SET status='running' WHERE id=? AND status='queued'",
+                        (row["id"],),
+                    ).rowcount
                     conn.commit()
+                    if claimed != 1:
+                        row = None
             if row:
                 job_id = uuid.uuid4().hex[:12]
                 jobs[job_id] = {"id": job_id, "status": "downloading",
@@ -274,7 +278,7 @@ def _scheduled_worker():
                 try:
                     source = _download_url(job_id, row["url"], "vod")
                     _run_job(job_id, source, row["language"] or None, row["model"],
-                             row["clip_count"], True)
+                             row["clip_count"], False)
                     state = jobs[job_id]
                     final_status = "completed" if state["status"] == "completed" else "failed"
                     with _db() as conn:
